@@ -76,6 +76,11 @@
   async function init() {
     try {
       state.catalog = await DataLoader.loadCatalog();
+      const params = new URLSearchParams(global.location.search);
+      const reqCert = params.get('cert');
+      if (reqCert && state.catalog.certifications.some(c => c.id === reqCert && c.status === 'active')) {
+        state.certId = reqCert;
+      }
       renderCertSelector();
       await selectCertification(state.certId);
       bindGlobalEvents();
@@ -124,10 +129,19 @@
     $('result-screen').classList.add('hidden');
 
     if (state.meta) {
+      document.title = `${state.meta.shortName || state.meta.name} 모의시험`;
       $('entry-pill').textContent = state.meta.standard;
       $('entry-title').textContent = `${state.meta.name} CBT`;
       document.querySelectorAll('[data-time-limit]').forEach(el => { el.textContent = state.meta.timeLimitMinutes; });
       $('entry-subtitle').textContent = `${state.meta.authority} · 총 ${state.meta.totalQuestions}문항 · 시험시간 ${state.meta.timeLimitMinutes}분`;
+      const choiceCount = state.meta.choiceCount || 5;
+      if ($('entry-choice-keys')) $('entry-choice-keys').textContent = `1~${choiceCount}`;
+      if ($('exam-card-tag')) {
+        $('exam-card-tag').textContent = state.meta.examCardTag || `${state.meta.authority} CBT 기준`;
+      }
+      if ($('exam-card-desc')) {
+        $('exam-card-desc').innerHTML = `${escapeHtml(state.meta.authority)} 공식 CBT 화면 구성·진행 순서로 <span data-time-limit>${state.meta.timeLimitMinutes}</span>분 동안 응시합니다.`;
+      }
     }
 
     // 이어풀기 배너 확인

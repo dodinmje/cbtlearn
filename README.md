@@ -66,9 +66,9 @@ C:\Learn\
 
 ## 전기기사 등 다른 자격증 추가 방법
 
-1. `data/exams/electric/set-sample.json` 형식으로 `set-01.json`을 만듭니다. `answer`는 0부터 셉니다(1번 → 0).
+1. `C:\mhub\02_Knowledge\전기기사\`의 학습 자료(전기자기학 요약·기출빈출정리 등)를 바탕으로 `data/exams/electric/set-sample.json` 형식의 `set-01.json`을 만듭니다. `answer`는 0부터 셉니다(1번 → 0).
 2. `data/exams/electric/meta.json`의 `sets`에 회차를 등록하고, `data/catalog.json`에서 `status`를 `active`로 바꿉니다.
-3. `node tools/validate-data.mjs`로 검수합니다. 과목 필터·보기 수·시험시간·합격 판정은 `meta.json`을 따라 바뀝니다.
+3. `node tools/validate-data.mjs`로 검수합니다. 과목 필터·보기 수(4지/5지)·시험시간·합격 판정(과목별 60% / 과목당 40%+평균 60%)·단축키 안내가 `meta.json`을 따라 자동 전환되며, `?cert=electric` URL 파라미터로 바로 진입할 수도 있습니다.
 
 ---
 

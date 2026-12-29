@@ -3,10 +3,15 @@
   "name": "전기기사 필기시험",
   "shortName": "전기기사 CBT",
   "authority": "한국산업인력공단(Q-Net)",
-  "standard": "국가기술자격 전기기사 필기 CBT 기준 (추후 문항 추가용 템플릿)",
+  "examCardTag": "Q-Net 국가기술자격 CBT 기준",
+  "standard": "국가기술자격 전기기사 필기 CBT 기준 (추후 C:\\mhub 전기기사 자료 연계 예정)",
   "totalQuestions": 100,
   "timeLimitMinutes": 150,
   "choiceCount": 4,
+  "examNotes": [
+    "전기기사 필기 5과목(과목당 20문항, 총 100문항) · 제한시간 150분(2시간 30분)",
+    "과목당 40점(8문항) 이상, 전 과목 평균 60점(60문항) 이상 시 합격"
+  ],
   "passingRule": {
     "type": "per_section_and_average",
     "minSectionRatio": 0.4,
