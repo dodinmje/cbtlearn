@@ -53,7 +53,8 @@
     const certBank = all[certId] || {};
 
     questions.forEach((q, idx) => {
-      const key = `${setId}::${q.id}`;
+      // 오답노트/오답복습에서 다시 푼 문항은 원래 키(srcKey)를 유지해 중복 누적을 막는다
+      const key = q.srcKey || `${setId}::${q.id}`;
       const chosen = answers[idx];
       if (chosen === undefined || chosen === null) return;
       if (chosen !== q.answer) {
@@ -66,8 +67,7 @@
           lastWrongAt: Date.now()
         };
       } else if (certBank[key]) {
-        // 맞춘 문항은 오답노트에서 유지하되 mastered 표시 또는 삭제하지 않고 사용자가 정리 가능하게 둠
-        certBank[key].lastCorrectAt = Date.now();
+        delete certBank[key]; // 다시 맞히면 오답노트에서 제외
       }
     });
 
@@ -231,11 +231,13 @@
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
 
+  function formatMinSec(totalSeconds) {
+    const sec = Math.max(0, Math.floor(totalSeconds));
+    return `${Math.floor(sec / 60)}분 ${sec % 60}초`;
+  }
+
   function generateExamineeNo() {
-    const now = new Date();
-    const y = String(now.getFullYear()).slice(-2);
-    const rand = String(Math.floor(100000 + Math.random() * 900000));
-    return `${y}01-${rand}`;
+    return `35${String(Math.floor(Math.random() * 1e7)).padStart(7, '0')}`;
   }
 
   CBT.Engine = {
@@ -251,6 +253,7 @@
     gradeExam,
     createChoiceOrder,
     formatTime,
+    formatMinSec,
     generateExamineeNo
   };
 })(window);

@@ -1,7 +1,7 @@
 /* ==========================================================================
    공부용 CBT 모의시험 플랫폼 — Stylesheet
    - 초기 화면: 연습모드 / 시험모드 2개 진입 선택지 중심의 깔끔한 구성
-   - 시험모드: 국시원 요양보호사 CBT 실제 UI (1단/2단, 100/125/150%, OMR 답안표기란)
+   - 시험모드: 국시원 요양보호사 CBT 실제 UI (1단/2단, 80/100/125%, OMR 답안표기란)
    - 연습모드: 시험모드 유사 레이아웃 + 풀이/해설 토글 및 학습 편의 도구
    ========================================================================== */
 
@@ -754,7 +754,7 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
   color: #b45309;
 }
 
-/* 글자 크기 조절 (100% / 125% / 150%) */
+/* 글자 크기 조절 (80% / 100% / 125%) */
 .zoom-100 .q-stem { font-size: 1.06rem; line-height: 1.72; }
 .zoom-100 .q-box { font-size: 0.94rem; line-height: 1.65; }
 .zoom-100 .choice-text { font-size: 0.96rem; line-height: 1.55; }
@@ -763,9 +763,9 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 .zoom-125 .q-box { font-size: 1.1rem; line-height: 1.7; }
 .zoom-125 .choice-text { font-size: 1.14rem; line-height: 1.6; }
 
-.zoom-150 .q-stem { font-size: 1.48rem; line-height: 1.82; }
-.zoom-150 .q-box { font-size: 1.26rem; line-height: 1.75; }
-.zoom-150 .choice-text { font-size: 1.32rem; line-height: 1.62; }
+.zoom-80 .q-stem { font-size: 0.88rem; line-height: 1.65; }
+.zoom-80 .q-box { font-size: 0.8rem; line-height: 1.6; }
+.zoom-80 .choice-text { font-size: 0.82rem; line-height: 1.5; }
 
 .q-stem {
   font-weight: 700;
@@ -1283,4 +1283,168 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
   .cat-bar-row { grid-template-columns: 120px 1fr 58px; }
   .cbt-unanswered-pill { display: none; }
   .layout-toggle-group { display: none; }
+}
+
+/* ==========================================================================
+   7. 국시원 CBT 체험 프로그램 기준 화면 (2026-12-30 대조)
+   ========================================================================== */
+.cbt-screen:not(.cbt-screen--practice) .practice-only { display: none !important; }
+.cbt-screen--practice .exam-only { display: none !important; }
+
+.cbt-screen { position: relative; background: #fff; }
+.cbt-header { background: #293f63; border-bottom: 1px solid #1d2d48; height: 64px; padding: 0 12px 0 16px; }
+.cbt-seat {
+  border: 0; padding: 0; width: 58px; height: 58px; border-radius: 50%; background: #4dd0e1; color: #14263f;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; flex-shrink: 0;
+}
+.cbt-candidate-meta {
+  flex-direction: column; align-items: flex-start; gap: 0; background: none; border: 0; padding: 2px 4px;
+  color: #fff; font-size: 0.86rem; font-weight: 600; line-height: 1.5; text-align: left;
+}
+.cbt-exam-title { overflow: hidden; text-overflow: ellipsis; }
+.cbt-tools { display: flex; align-items: center; gap: 10px; }
+.cbt-tool-label { font-size: 0.74rem; line-height: 1.2; text-align: center; }
+.cbt-tools .cbt-tool-group { background: none; gap: 8px; padding: 0; }
+.cbt-opt-btn { background: none; border: 0; padding: 0; color: #fff; display: flex; flex-direction: column; align-items: center; }
+.cbt-opt-btn small { font-size: 0.6rem; line-height: 1.3; white-space: nowrap; }
+.cbt-opt-btn .ico {
+  width: 36px; height: 36px; border-radius: 4px; background: #fff; color: #0a4b86; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; border: 2px solid transparent;
+}
+.cbt-opt-btn.active .ico { background: #0a4b86; color: #fff; border-color: #fff; text-decoration: underline; }
+.cbt-opt-btn .ico-col1, .cbt-opt-btn .ico-col2 { background: #63b3ff; }
+.cbt-opt-btn .ico-col2 { background: linear-gradient(90deg, #63b3ff 48%, #fff 48%, #fff 52%, #63b3ff 52%); }
+.cbt-opt-btn.active .ico-col2 { background: linear-gradient(90deg, #0a4b86 48%, #fff 48%, #fff 52%, #0a4b86 52%); }
+.cbt-timer, .cbt-screen--practice .cbt-timer {
+  display: block; background: #1f3150; border: 0; border-radius: 28px; padding: 6px 20px; font-size: 0.86rem; line-height: 1.6; white-space: nowrap;
+}
+.cbt-timer strong { background: #000; border: 1px solid #fff; border-bottom: 3px solid #ffc107; border-radius: 4px; padding: 0 5px; }
+.cbt-screen--practice .cbt-timer { background: rgba(0, 0, 0, 0.25); }
+.cbt-timer.danger { background: #991b1b; }
+.cbt-clock { display: none; font-size: 0.92rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.cbt-screen--stage .cbt-clock { display: block; }
+.cbt-screen--stage .cbt-tools, .cbt-screen--stage .mobile-omr-btn { display: none; }
+
+.cbt-workspace { background: #fff; }
+.cbt-screen--practice .cbt-workspace { background: #e6ecf2; }
+.cbt-footer { background: #dce3ee; border-top: 1px solid #b7c1d3; padding: 9px 16px; display: grid; grid-template-columns: 1fr auto 1fr; }
+.cbt-footer-center { grid-column: 2; gap: 14px; font-size: 1rem; color: #1b2a41; }
+.cbt-footer-right { grid-column: 3; display: flex; justify-content: flex-end; gap: 8px; }
+.btn-foot { gap: 0; background: #fff; border: 1px solid #5b7396; color: #293f63; padding: 7px 14px; border-radius: 4px; white-space: nowrap; }
+.btn-foot:hover { background: #eef2f8; }
+.btn-foot-submit { background: #293f63; color: #fff; padding: 7px 16px; border-radius: 4px; white-space: nowrap; }
+.cbt-screen--practice .btn-foot-submit { background: var(--teal-800); }
+.cbt-screen:not(.cbt-screen--practice) .btn-foot:disabled { visibility: hidden; }
+
+/* 시험모드 문항: 카드 테두리 없는 흰 지면 */
+.exam-q { padding: 0 8px 24px 52px; max-width: 680px; width: 100%; margin: 0 auto; position: relative; color: #111; }
+.two-col .exam-q { margin: 0; min-height: 70vh; }
+.two-col .exam-q + .exam-q { border-left: 1px solid #111; }
+.exam-q-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.exam-q-section { font-size: 1.35em; margin: 6px 0 14px; }
+.exam-q-guide { font-size: 1.2em; margin: 0 0 14px; }
+.exam-q .q-stem { font-size: 1.2em; font-weight: 500; position: relative; line-height: 1.7; color: #111; }
+.exam-q .q-stem .num { position: absolute; left: -36px; }
+.exam-q.is-checked .q-stem .num::after { content: '✔'; position: absolute; left: -12px; top: -4px; color: #a3214b; font-size: 1.5em; line-height: 1; }
+.exam-q .q-box { background: #fff; border: 1px solid #111; border-radius: 0; font-size: 1.1em; line-height: 1.7; color: #111; }
+.exam-q .choices-list { gap: 2px; margin-left: -36px; }
+.exam-q .choice-row, .exam-q .choice-row.selected, .exam-q .choice-row:hover { border: 0; background: none; padding: 5px 0; gap: 8px; }
+.exam-q .choice-text { font-size: 1.15em; line-height: 1.55; color: #111; }
+.exam-q .choice-circle { width: 28px; height: 28px; font-size: 1rem; font-weight: 500; border: 1px solid #111; color: #111; }
+.exam-q .choice-row.selected .choice-circle { background: #1d2228; color: transparent; border-color: #1d2228; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #1d2228; }
+.exam-check-btn { background: #eceff4; border: 0; border-radius: 4px; padding: 6px 8px; font-size: 0.86rem; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.exam-check-btn span { display: block; color: #a9afb9; }
+.exam-check-btn.marked span { color: #a3214b; }
+.zoom-80 .exam-q { font-size: 0.8rem; }
+.zoom-100 .exam-q { font-size: 1.1rem; }
+.zoom-125 .exam-q { font-size: 1.375rem; }
+
+/* 시험모드 답안 표기란 */
+.cbt-screen:not(.cbt-screen--practice) .omr-panel { width: 250px; border-left: 1px solid #3a5684; }
+.cbt-screen:not(.cbt-screen--practice) .omr-header { background: #3a5684; padding: 8px 10px; }
+.cbt-screen:not(.cbt-screen--practice) .omr-title-row { margin: 0; justify-content: center; gap: 10px; }
+.cbt-screen:not(.cbt-screen--practice) .omr-title { color: #fff; font-size: 1.4rem; }
+.cbt-screen:not(.cbt-screen--practice) .omr-list { padding: 0; }
+.exam-omr-row { display: grid; grid-template-columns: 36px 30px 1fr; height: 38px; align-items: center; cursor: pointer; }
+.exam-omr-row .flag { color: #a3214b; font-weight: 800; text-align: center; }
+.exam-omr-row .no { background: #d9e2f2; align-self: stretch; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.82rem; color: #2c5596; }
+.exam-omr-row .bubbles, .confirm-row .bubbles { display: flex; justify-content: center; gap: 9px; padding-left: 8px; }
+.exam-bubble { width: 23px; height: 23px; padding: 0; border-radius: 50%; border: 1px solid #2c5596; background: #fff; color: #2c5596; font-size: 0.85rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+.exam-bubble.marked { background: #14279b; border-color: #14279b; color: transparent; }
+
+/* 문제 보기 / 알림 */
+.viewer-card { max-width: 1218px; width: 96vw; height: 92vh; border-radius: 4px; }
+.viewer-head, .notice-head { position: relative; text-align: center; color: #fff; background: #0c5a94; padding: 8px; }
+.viewer-head h3, .notice-head h3 { margin: 0; font-size: 1.9rem; }
+.viewer-head .modal-close, .notice-head .modal-close { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border-radius: 50%; }
+.viewer-body { padding: 4px 16px 16px; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.viewer-body p { font-weight: 700; font-size: 0.88rem; line-height: 1.6; margin: 10px 0; }
+.viewer-tabs { display: flex; border-bottom: 4px solid #0072ce; }
+.viewer-tabs button { padding: 12px 30px; border: 1px solid #5b7396; border-bottom: 0; border-radius: 8px 8px 0 0; background: #fff; }
+.viewer-tabs button.active { background: #0072ce; color: #fff; font-weight: 700; text-decoration: underline; }
+.viewer-list { flex: 1; overflow-y: auto; background: #e3e8f1; padding: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-content: start; }
+.viewer-item { position: relative; text-align: left; background: #fff; border: 1px solid #c3ccdb; padding: 14px 16px 14px 48px; font-size: 1rem; line-height: 1.7; }
+.viewer-item .no { position: absolute; left: -7px; top: -7px; background: #d50f46; color: #fff; font-weight: 800; min-width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
+.viewer-item .box { border: 1px solid #111; padding: 6px 10px; margin: 8px 0; white-space: pre-line; }
+.viewer-item .chosen { font-weight: 800; color: #14279b; }
+.notice-card { max-width: 506px; border-radius: 6px; }
+.notice-head { background: #b63d24; }
+.notice-body { padding: 20px 18px; line-height: 1.7; border-bottom: 1px solid #ddd; }
+.notice-foot { padding: 16px; display: flex; justify-content: center; gap: 10px; }
+.btn-notice { background: #b63d24; color: #fff; }
+.info-table { width: 100%; border-collapse: collapse; }
+.info-table th, .info-table td { border: 1px solid #3a5684; padding: 9px 10px; font-size: 0.88rem; text-align: left; }
+.info-table th { background: #d9e2f2; color: #2c5596; text-align: center; white-space: nowrap; }
+
+/* 시험 단계 화면 */
+.exam-stage { position: absolute; top: 64px; left: 0; right: 0; bottom: 0; background: #eeeff4; overflow-y: auto; padding: 28px 16px; z-index: 30; }
+.stage-card { max-width: 1100px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-md); }
+.stage-card > h2 { margin: 0; background: #3d5274; color: #fff; text-align: center; font-size: 1.9rem; padding: 12px; }
+.stage-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 16px 16px 0; font-size: 0.86rem; }
+.stage-steps span { padding: 5px 14px; border-radius: 999px; background: #e3e8f1; }
+.stage-steps span.on { background: #293f63; color: #fff; font-weight: 700; }
+.stage-body { padding: 20px 28px; font-size: 1.05rem; line-height: 1.8; }
+.stage-nav { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 0 16px 24px; flex-wrap: wrap; }
+.stage-wait { text-align: center; margin: 20px; padding: 22px 16px; background: #edf1f6; border-radius: 14px; font-size: 1.4rem; line-height: 1.7; }
+.stage-wait .seat { width: 150px; height: 150px; border-radius: 50%; background: #4dd0e1; margin: 0 auto 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 1.1rem; line-height: 1.2; }
+.stage-wait .seat b { font-size: 4rem; }
+.stage-wait .blue { color: #14279b; }
+.stage-big-btn { background: #293f63; color: #fff; border: 0; border-radius: 999px; font-size: 1.5rem; font-weight: 700; padding: 14px 60px; margin: 10px; }
+.stage-red { background: #f00; color: #fff; text-align: center; font-weight: 700; font-size: 1.15rem; padding: 10px; }
+.stage-practice-note { font-size: 0.9rem; color: var(--slate-600); }
+.confirm-wrap { max-width: 1250px; margin: 0 auto; display: grid; grid-template-columns: 285px 1fr; border: 1px solid #3a5684; background: #fff; }
+.confirm-side { padding: 20px 14px; }
+.confirm-main h2 { margin: 0; background: #3a5684; color: #fff; padding: 12px; font-size: 1.4rem; text-align: center; }
+.confirm-main h2 small { display: block; font-size: 0.9rem; font-weight: 500; }
+.confirm-main h3 { margin: 0; background: #5082d8; color: #fff; text-align: center; padding: 6px; font-size: 1.05rem; }
+.confirm-row { display: grid; grid-template-columns: 54px 1fr; border-bottom: 1px solid #5b7396; min-height: 36px; align-items: center; }
+.confirm-row .no { align-self: stretch; background: #d9e2f2; color: #2c5596; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; }
+.confirm-row.empty .no { background: #f00; color: #fff; }
+
+@media (max-width: 1180px) {
+  .cbt-tool-label { display: none; }
+  .cbt-screen:not(.cbt-screen--practice) .cbt-exam-title { font-size: 0.85rem; }
+  .cbt-footer { display: flex; flex-wrap: wrap; justify-content: center; }
+  .cbt-footer-right { flex-wrap: wrap; justify-content: center; }
+}
+@media (max-width: 960px) {
+  .cbt-exam-title { display: none; }
+  .confirm-wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .cbt-header { padding: 0 8px; gap: 6px; }
+  .cbt-header-right { gap: 6px; }
+  .cbt-seat { width: 38px; height: 38px; font-size: 1.2rem; }
+  .cbt-tools .cbt-tool-group { gap: 3px; }
+  .cbt-opt-btn .ico { width: 28px; height: 28px; }
+  .cbt-timer, .cbt-screen--practice .cbt-timer { padding: 4px 8px; font-size: 0.72rem; border-radius: 8px; }
+  .cbt-clock { display: none !important; }
+  .cbt-header .layout-toggle-group { display: none; }
+  .btn-foot, .btn-foot-submit { padding: 6px 8px; font-size: 0.76rem; }
+  .cbt-footer { padding: 6px 8px; gap: 6px; }
+  .viewer-list { grid-template-columns: 1fr; }
+  .viewer-tabs button { padding: 10px 6px; flex: 1; font-size: 0.8rem; }
+  .stage-body { padding: 16px; font-size: 0.95rem; overflow-x: auto; }
+  .stage-wait { font-size: 1.05rem; margin: 10px; }
+  .stage-big-btn { font-size: 1.1rem; padding: 12px 30px; }
 }

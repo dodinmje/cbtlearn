@@ -184,6 +184,7 @@
 
       return {
         id: Number(q.id) || num,
+        ...(q.fixedOrder ? { fixedOrder: true } : {}),
         subject,
         category: String(q.category || '일반').trim(),
         stem,
@@ -193,6 +194,14 @@
         explanation
       };
     });
+
+    // 외부 자료는 정답을 1~5로 적는 경우가 많다. 그대로 받으면 모든 정답이 한 칸씩 밀린다.
+    if (normalizedQuestions.length >= 10 && !data.questions.some(q => Number(q.answer) === 0)) {
+      errors.push('정답에 0이 하나도 없습니다. 정답이 1부터 시작하는 번호로 적힌 자료로 보입니다. answer 값을 0부터 시작하도록(1번 → 0) 바꿔 주세요.');
+    }
+
+    const builtInIds = new Set(((meta && meta.sets) || []).map(s => s.id));
+    if (data.id && builtInIds.has(data.id)) data = { ...data, id: `custom-${data.id}` };
 
     const normalized = {
       id: data.id || ('custom-' + Date.now()),

@@ -66,13 +66,13 @@
 
         <button type="button" id="card-exam-mode" class="mode-card mode-card--exam">
           <div>
-            <span class="mode-card-tag">실제 국시원 CBT 100% 동일</span>
+            <span class="mode-card-tag">국시원 CBT 체험 화면 기준</span>
             <h2 class="mode-card-title">시험모드</h2>
-            <p class="mode-card-desc">실제 요양보호사 컴퓨터시험(CBT) 환경과 똑같이 110분 타이머와 OMR 답안 표기란으로 응시합니다.</p>
+            <p class="mode-card-desc">국시원 공식 CBT 체험 프로그램과 같은 화면 구성·진행 순서로 110분 동안 응시합니다.</p>
             <ul class="mode-card-points">
-              <li>110분 실시간 카운트다운 · 1단/2단 보기 전환</li>
-              <li>글자 크기 100% / 125% / 150% 확대 지원</li>
-              <li>OMR 답안 표기란 · 미응답 점검 · 과락 합격 판정</li>
+              <li>110분 남은시간 표시 · 10분/5분 전 알림 · 종료 시 자동 제출</li>
+              <li>글자 크기 80 / 100 / 125% · 1단/2단 보기</li>
+              <li>답안 표기란 · 체크/안푼 문제 보기 · 과목별 합격 판정</li>
             </ul>
           </div>
           <div class="mode-card-cta">
@@ -83,7 +83,7 @@
       </div>
 
       <p class="entry-footer-note">
-        단축키: 숫자 <strong>1~5</strong> 답안 선택 · <strong>← / →</strong> 문항 이동 · 우클릭 오답 소거 · (연습모드 <strong>H</strong> 해설 토글)
+        단축키: 숫자 <strong>1~5</strong> 답안 선택 · <strong>← / →</strong> 문항 이동 · 연습모드 전용: <strong>H</strong> 해설 토글, 우클릭 오답 소거
       </p>
     </main>
   </section>
@@ -92,44 +92,34 @@
        2. CBT 시험모드 / 연습모드 공통 작업 화면
   ====================================================================== -->
   <section id="cbt-screen" class="cbt-screen hidden">
-    <!-- 상단 고정 국시원 스타일 헤더 -->
+    <!-- 상단 헤더 (국시원 CBT 체험 프로그램의 상단메뉴 구성 기준) -->
     <header class="cbt-header">
       <div class="cbt-header-left">
-        <button type="button" id="cbt-home-btn" class="cbt-tool-btn" title="초기 화면으로">◀ 홈</button>
-        <span id="cbt-exam-title" class="cbt-exam-title">요양보호사 자격시험(CBT)</span>
-        <div id="cbt-candidate-meta" class="cbt-candidate-meta"></div>
+        <button type="button" id="cbt-home-btn" class="cbt-tool-btn practice-only" title="초기 화면으로">◀ 홈</button>
+        <button type="button" id="cbt-seat-btn" class="cbt-seat exam-only" aria-label="좌석번호 01, 응시자 정보">01</button>
+        <button type="button" id="cbt-candidate-meta" class="cbt-candidate-meta" title="응시자 정보"></button>
       </div>
-
+      <span id="cbt-exam-title" class="cbt-exam-title">요양보호사 자격시험 CBT 1교시</span>
       <div class="cbt-header-right">
-        <!-- 1단 / 2단 보기 전환 (국시원 CBT 기능) -->
-        <div class="cbt-tool-group layout-toggle-group" role="group" aria-label="화면 배치">
-          <button type="button" id="layout-1col-btn" class="cbt-tool-btn active">1단</button>
-          <button type="button" id="layout-2col-btn" class="cbt-tool-btn">2단</button>
+        <div class="cbt-tools">
+          <span class="cbt-tool-label">글자<br />크기</span>
+          <div class="cbt-tool-group" role="group" aria-label="글자 크기">
+            <button type="button" id="zoom-80-btn" class="cbt-opt-btn"><span class="ico" style="font-size:.8rem">가</span><small>80%</small></button>
+            <button type="button" id="zoom-100-btn" class="cbt-opt-btn active"><span class="ico" style="font-size:1rem">가</span><small>100%</small></button>
+            <button type="button" id="zoom-125-btn" class="cbt-opt-btn"><span class="ico" style="font-size:1.25rem">가</span><small>125%</small></button>
+          </div>
+          <span class="cbt-tool-label layout-toggle-group">화면<br />배치</span>
+          <div class="cbt-tool-group layout-toggle-group" role="group" aria-label="화면 배치">
+            <button type="button" id="layout-1col-btn" class="cbt-opt-btn active"><span class="ico ico-col1"></span><small>1단 보기</small></button>
+            <button type="button" id="layout-2col-btn" class="cbt-opt-btn"><span class="ico ico-col2"></span><small>2단 보기</small></button>
+          </div>
         </div>
-
-        <!-- 글자 크기 100% / 125% / 150% -->
-        <div class="cbt-tool-group" role="group" aria-label="글자 크기">
-          <button type="button" id="zoom-100-btn" class="cbt-tool-btn active">100%</button>
-          <button type="button" id="zoom-125-btn" class="cbt-tool-btn">125%</button>
-          <button type="button" id="zoom-150-btn" class="cbt-tool-btn">150%</button>
-        </div>
-
-        <!-- 남은시간 / 경과시간 -->
+        <div id="cbt-clock" class="cbt-clock"></div>
         <div id="cbt-timer-box" class="cbt-timer">
-          <span aria-hidden="true">⏱</span>
-          <span id="cbt-timer-display">110:00</span>
+          <div id="cbt-time-limit" class="exam-only"></div>
+          <div><span id="cbt-timer-label">남은시간</span> : <strong id="cbt-timer-display">110분 00초</strong></div>
         </div>
-
-        <!-- 미응답 수 -->
-        <div class="cbt-unanswered-pill">
-          미응답 <strong id="cbt-unanswered-count">80</strong>
-        </div>
-
-        <!-- 모바일 OMR 열기 -->
         <button type="button" id="mobile-omr-btn" class="btn btn-sm btn-secondary mobile-omr-btn">답안지</button>
-
-        <!-- 최종 제출 버튼 -->
-        <button type="button" id="cbt-submit-btn" class="btn btn-sm btn-submit">답안 제출</button>
       </div>
     </header>
 
@@ -162,14 +152,6 @@
           <div id="question-columns" class="question-columns"></div>
         </div>
 
-        <footer class="cbt-footer">
-          <button type="button" id="btn-prev-q" class="btn btn-secondary">◀ 이전 문제</button>
-          <div class="cbt-footer-center">
-            <button type="button" id="btn-footer-bookmark" class="btn btn-sm btn-secondary">☆ 나중에 볼 문제 체크</button>
-            <span id="footer-progress-text">1 / 80 문항</span>
-          </div>
-          <button type="button" id="btn-next-q" class="btn btn-primary">다음 문제 ▶</button>
-        </footer>
       </main>
 
       <!-- 모바일 OMR 배경 -->
@@ -179,11 +161,11 @@
       <aside id="omr-panel" class="omr-panel" aria-label="답안 표기란">
         <div class="omr-header">
           <div class="omr-title-row">
-            <span class="omr-title">답안 표기란 (OMR)</span>
+            <span class="omr-title">답안 표기란</span>
             <button type="button" id="omr-close-btn" class="btn btn-sm btn-secondary mobile-omr-btn">닫기</button>
           </div>
-          <div id="omr-stats-text" class="omr-stats">응답 0/80 · 미응답 80</div>
-          <div class="omr-tabs" style="margin-top:8px;">
+          <div id="omr-stats-text" class="omr-stats practice-only">응답 0/80 · 미응답 80</div>
+          <div class="omr-tabs practice-only" style="margin-top:8px;">
             <button type="button" class="omr-tab active" data-omrtab="all">전체</button>
             <button type="button" class="omr-tab" data-omrtab="unanswered">미응답</button>
             <button type="button" class="omr-tab" data-omrtab="bookmarked">체크(★)</button>
@@ -192,6 +174,24 @@
         <div id="omr-list" class="omr-list"></div>
       </aside>
     </div>
+
+    <!-- 하단메뉴: 이전/다음 + 전체·체크·안푼 문제 + 답안 제출 -->
+    <footer class="cbt-footer">
+      <div class="cbt-footer-center">
+        <button type="button" id="btn-prev-q" class="btn btn-foot">◂ 이전</button>
+        <strong id="footer-progress-text">1/80</strong>
+        <button type="button" id="btn-next-q" class="btn btn-foot">다음 ▸</button>
+      </div>
+      <div class="cbt-footer-right">
+        <button type="button" class="btn btn-foot" data-open-viewer="all">전체 문제 (<span data-count="all">80</span>)</button>
+        <button type="button" class="btn btn-foot" data-open-viewer="bookmarked">✔ 체크 문제 (<span data-count="bookmarked">0</span>)</button>
+        <button type="button" class="btn btn-foot" data-open-viewer="unanswered">안푼 문제 (<span data-count="unanswered">80</span>)</button>
+        <button type="button" id="cbt-submit-btn" class="btn btn-foot-submit">답안 제출</button>
+      </div>
+    </footer>
+
+    <!-- 시험 안내 / 답안 확인 / 교시 종료 대기 단계 화면 (시험모드 전용) -->
+    <div id="exam-stage" class="exam-stage hidden"></div>
   </section>
 
   <!-- =====================================================================
@@ -345,6 +345,31 @@
         <button type="button" id="json-modal-cancel" class="btn btn-secondary">닫기</button>
         <button type="button" id="json-modal-import" class="btn btn-teal">검증 후 추가</button>
       </div>
+    </div>
+  </div>
+
+  <!-- 모달 4: 문제 보기 (전체/체크/안 푼 문제) -->
+  <div id="viewer-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="문제 보기">
+    <div class="modal-card viewer-card">
+      <div class="viewer-head"><h3>문제 보기</h3><button type="button" id="viewer-close" class="modal-close" aria-label="닫기">✕</button></div>
+      <div class="viewer-body">
+        <p>※ 전체/체크/안 푼 문제 탭을 클릭하여 해당 문제를 확인할 수 있습니다.<br />※ 문제를 클릭 시 해당 문제로 이동하여 답안 수정이 가능합니다.</p>
+        <div class="viewer-tabs">
+          <button type="button" data-viewer-tab="all">전체 문제 (<span data-count="all"></span>)</button>
+          <button type="button" data-viewer-tab="bookmarked">체크 문제 (<span data-count="bookmarked"></span>)</button>
+          <button type="button" data-viewer-tab="unanswered">안 푼 문제 (<span data-count="unanswered"></span>)</button>
+        </div>
+        <div id="viewer-list" class="viewer-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달 5: 알림 -->
+  <div id="notice-modal" class="modal-backdrop hidden" role="alertdialog" aria-modal="true">
+    <div class="modal-card notice-card">
+      <div class="notice-head"><h3 id="notice-title">알림</h3><button type="button" id="notice-close" class="modal-close" aria-label="닫기">✕</button></div>
+      <div id="notice-body" class="notice-body"></div>
+      <div class="notice-foot"><button type="button" id="notice-extra" class="btn btn-secondary hidden"></button><button type="button" id="notice-ok" class="btn btn-notice">확인</button></div>
     </div>
   </div>
 
