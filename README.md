@@ -64,6 +64,14 @@ C:\Learn\
 
 ---
 
+## 전기기사 등 다른 자격증 추가 방법
+
+1. `data/exams/electric/set-sample.json` 형식으로 `set-01.json`을 만듭니다. `answer`는 0부터 셉니다(1번 → 0).
+2. `data/exams/electric/meta.json`의 `sets`에 회차를 등록하고, `data/catalog.json`에서 `status`를 `active`로 바꿉니다.
+3. `node tools/validate-data.mjs`로 검수합니다. 과목 필터·보기 수·시험시간·합격 판정은 `meta.json`을 따라 바뀝니다.
+
+---
+
 ## GitHub Pages 배포 방법
 
 1. GitHub에 새 저장소를 생성하고 이 폴더의 파일들을 푸시합니다.

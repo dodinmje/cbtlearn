@@ -170,9 +170,9 @@
 
       let subject = q.subject || defaultSection;
       if (validSections.size > 0 && !validSections.has(subject)) {
-        // 필기/실기 한글 별칭 보정
-        if (subject === '필기') subject = 'written';
-        else if (subject === '실기') subject = 'practical';
+        // 과목을 한글 이름(예: 필기, 전력공학)으로 적은 자료 보정
+        const named = meta.sections.find(s => s.name === subject || s.shortName === subject);
+        if (named) subject = named.id;
         else {
           warnings.push(`${num}번: 알 수 없는 과목("${subject}")을 "${defaultSection}"으로 보정했습니다.`);
           subject = defaultSection;

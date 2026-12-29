@@ -43,7 +43,7 @@
     answerRevealed: {},    // { [origIdx]: true }
     autoExplain: false,
     shuffleChoices: false,
-    practiceFilter: 'all', // 'all' | 'written' | 'practical' | 'unanswered' | 'bookmarked'
+    practiceFilter: 'all', // 'all' | 과목 id(meta.sections) | 'unanswered' | 'bookmarked'
     practiceCategory: 'all',
 
     // Timer
@@ -126,6 +126,7 @@
     if (state.meta) {
       $('entry-pill').textContent = state.meta.standard;
       $('entry-title').textContent = `${state.meta.name} CBT`;
+      document.querySelectorAll('[data-time-limit]').forEach(el => { el.textContent = state.meta.timeLimitMinutes; });
       $('entry-subtitle').textContent = `${state.meta.authority} · 총 ${state.meta.totalQuestions}문항 · 시험시간 ${state.meta.timeLimitMinutes}분`;
     }
 
@@ -175,10 +176,12 @@
     $('modal-practice-options').classList.toggle('hidden', !isPractice);
     $('modal-json-btn').classList.toggle('hidden', !isPractice);
 
-    if (!isPractice) {
-      const no = Engine.generateExamineeNo();
-      $('modal-examinee-no').value = no;
-      $('modal-exam-rule-text').textContent = state.meta.passingRule.description;
+    $('modal-exam-rule-text').textContent = state.meta.passingRule.description;
+    if (isPractice) {
+      $('modal-practice-scope').innerHTML = '<option value="all">전체 문항</option>' + state.meta.sections.map(s =>
+        `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}만</option>`).join('');
+    } else {
+      $('modal-examinee-no').value = Engine.generateExamineeNo();
     }
 
     $('start-modal').classList.remove('hidden');
@@ -422,6 +425,8 @@
         `<option value="all">전체 단원 (${state.allQuestions.length})</option>` +
         cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
       $('practice-category-select').value = state.practiceCategory;
+      $('practice-section-chips').innerHTML = state.meta.sections.map(s =>
+        `<button type="button" class="filter-chip" data-pfilter="${escapeHtml(s.id)}">${escapeHtml(s.shortName || s.name)}</button>`).join('');
       $('toggle-auto-explain').checked = state.autoExplain;
       $('toggle-shuffle-choices').checked = state.shuffleChoices;
       updatePracticeFilterChips();
@@ -437,11 +442,11 @@
       state.visibleIndices = state.allQuestions.map((_, i) => i);
       return;
     }
+    const sectionIds = new Set((state.meta.sections || []).map(s => s.id));
     state.visibleIndices = state.allQuestions
       .map((q, i) => ({ q, i }))
       .filter(({ q, i }) => {
-        if (state.practiceFilter === 'written' && q.subject !== 'written') return false;
-        if (state.practiceFilter === 'practical' && q.subject !== 'practical') return false;
+        if (sectionIds.has(state.practiceFilter) && q.subject !== state.practiceFilter) return false;
         if (state.practiceFilter === 'unanswered' && state.answers[i] !== undefined) return false;
         if (state.practiceFilter === 'bookmarked' && !state.bookmarks[i]) return false;
         if (state.practiceCategory !== 'all' && (q.category || '일반') !== state.practiceCategory) return false;
@@ -1052,7 +1057,7 @@
     const m = state.meta;
     const secs = m.sections.map((s, i) => `${i + 1}. ${escapeHtml(s.name)}`).join('<br />');
     return [
-      ['유의사항', `<ul><li>시작·종료 안내방송이 없습니다. 화면의 남은시간을 확인하며 시간 안에 풀어 주세요.</li><li>종료 10분 전과 5분 전에 알림창이 뜨고, 시간이 끝나면 답안이 자동으로 제출됩니다.</li><li>실제 시험에서는 응시표와 신분증을 지참하고 정해진 시간까지 입실해야 합니다.</li><li>휴대전화 등 통신·전자기기는 소지만 해도 부정행위로 처리될 수 있습니다.</li></ul>`],
+      ['유의사항', `<ul><li>시작·종료 안내방송이 없습니다. 화면의 남은시간을 확인하며 시간 안에 풀어 주세요.</li><li>종료 10분 전과 5분 전에 알림창이 뜨고, 시간이 끝나면 답안이 자동으로 제출됩니다.</li><li>실제 시험에서는 응시표와 신분증을 지참하고 정해진 시간까지 입실해야 합니다.</li><li>휴대전화 등 통신·전자기기는 소지만 해도 부정행위로 처리될 수 있습니다.</li>${(m.examNotes || []).map(n => `<li>${escapeHtml(n)}</li>`).join('')}</ul>`],
       ['부정행위', `<ul><li>대리시험, 다른 응시자와 대화하거나 신호를 주고받는 행위</li><li>다른 응시자의 모니터를 보거나 답안을 알려주는 행위</li><li>시험문제나 답안을 기록·촬영하거나 다른 사람에게 알리는 행위</li></ul>`],
       ['비밀유지', `<p>시험문제는 어떤 형태로도 외부에 알리거나 인터넷에 올리거나 출판물로 만들 수 없습니다. 위반하면 부정행위로 처리되며 민·형사상 책임을 질 수 있습니다.</p>`],
       ['사용법', `<ul><li><b>상단</b>: 글자크기(80/100/125%), 화면배치(1단/2단 보기), 제한시간·남은시간</li><li><b>문제풀이</b>: 보기 또는 오른쪽 답안 표기란을 눌러 답을 표시하고, 다시 볼 문제는 [체크문제]를 누릅니다.</li><li><b>하단</b>: 이전/다음, 전체·체크·안푼 문제 보기, 답안 제출</li><li>답안을 제출해도 시간이 남아 있으면 [다시 풀기]로 돌아올 수 있습니다.</li><li>왼쪽 위 응시자 정보를 누르면 모의시험을 중단할 수 있습니다.</li></ul>`],
@@ -1430,14 +1435,15 @@
     window.addEventListener('pagehide', persistProgress);
 
     // Practice toolbar
-    document.querySelectorAll('#practice-toolbar .filter-chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.practiceFilter = btn.dataset.pfilter;
-        updatePracticeFilterChips();
-        rebuildVisibleIndices();
-        state.currentPos = 0;
-        renderAllCbt();
-      });
+    // 과목 버튼은 자격증마다 다시 그려지므로 툴바에서 한 번에 받는다
+    $('practice-toolbar').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-chip');
+      if (!btn) return;
+      state.practiceFilter = btn.dataset.pfilter;
+      updatePracticeFilterChips();
+      rebuildVisibleIndices();
+      state.currentPos = 0;
+      renderAllCbt();
     });
     $('practice-category-select').addEventListener('change', (e) => {
       state.practiceCategory = e.target.value;

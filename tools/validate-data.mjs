@@ -94,6 +94,11 @@ for (const cert of catalog.certifications) {
       }
     });
 
+    // 정답을 1부터 센 자료를 그대로 넣으면 모든 정답이 한 칸씩 밀린다
+    if (qs.length >= 10 && ansDist[0] === 0) {
+      errors.push('정답에 0이 하나도 없음: 정답을 1부터 센 자료로 보입니다 (1번 → 0으로 변환 필요)');
+    }
+
     if (qs.length !== meta.totalQuestions) {
       warnings.push(`총 문항 수(${qs.length})가 기준(${meta.totalQuestions})과 다름`);
     }

@@ -7,6 +7,10 @@
   "totalQuestions": 80,
   "timeLimitMinutes": 110,
   "choiceCount": 5,
+  "examNotes": [
+    "2027년 실제 시험시간: 오전 10:00~11:50(09:30까지 입실), 오후 13:30~15:20(13:00까지 입실)",
+    "실제 시험은 시작 1시간 뒤부터 중도 퇴실할 수 있고, 퇴실하면 다시 들어올 수 없습니다."
+  ],
   "passingRule": {
     "type": "per_section_minimum",
     "description": "필기(요양보호론) 21점/35점(60%) 이상 AND 실기 27점/45점(60%) 이상 (어느 한 영역이라도 60% 미만 시 과락 불합격)"
