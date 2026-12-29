@@ -1,0 +1,24 @@
+{
+  "id": "electric",
+  "name": "전기기사 필기시험",
+  "shortName": "전기기사 CBT",
+  "authority": "한국산업인력공단(Q-Net)",
+  "standard": "국가기술자격 전기기사 필기 CBT 기준 (추후 문항 추가용 템플릿)",
+  "totalQuestions": 100,
+  "timeLimitMinutes": 150,
+  "choiceCount": 4,
+  "passingRule": {
+    "type": "per_section_and_average",
+    "minSectionRatio": 0.4,
+    "minAverageRatio": 0.6,
+    "description": "매 과목 40점(8문항/20문항) 이상 AND 전 과목 평균 60점(60문항/100문항) 이상"
+  },
+  "sections": [
+    { "id": "em", "name": "전기자기학", "shortName": "전기자기학", "questionCount": 20, "passScore": 8, "passRatio": 0.4, "startNumber": 1, "endNumber": 20 },
+    { "id": "power", "name": "전력공학", "shortName": "전력공학", "questionCount": 20, "passScore": 8, "passRatio": 0.4, "startNumber": 21, "endNumber": 40 },
+    { "id": "machine", "name": "전기기기", "shortName": "전기기기", "questionCount": 20, "passScore": 8, "passRatio": 0.4, "startNumber": 41, "endNumber": 60 },
+    { "id": "circuit", "name": "회로이론 및 제어공학", "shortName": "회로·제어", "questionCount": 20, "passScore": 8, "passRatio": 0.4, "startNumber": 61, "endNumber": 80 },
+    { "id": "kec", "name": "전기설비기술기준(KEC)", "shortName": "KEC", "questionCount": 20, "passScore": 8, "passRatio": 0.4, "startNumber": 81, "endNumber": 100 }
+  ],
+  "sets": []
+}

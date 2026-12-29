@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027년도 요양보호사 자격시험(CBT) 실전 모의고사</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background-color: #f3f6fa;
+      color: #1e293b;
+    }
+    .font-sm-mode .q-stem { font-size: 0.98rem; line-height: 1.65; }
+    .font-sm-mode .q-choice { font-size: 0.9rem; }
+    .font-md-mode .q-stem { font-size: 1.125rem; line-height: 1.75; }
+    .font-md-mode .q-choice { font-size: 1rem; }
+    .font-lg-mode .q-stem { font-size: 1.3rem; line-height: 1.85; }
+    .font-lg-mode .q-choice { font-size: 1.15rem; }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    .choice-eliminated {
+      text-decoration: line-through;
+      color: #94a3b8 !important;
+      opacity: 0.65;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-md-mode">
+
+  <!-- =====================================================================
+       1. 시작(대기) 화면
+  ====================================================================== -->
+  <div id="start-screen" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-4xl bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+      <!-- 상단 네이비 헤더 -->
+      <div class="bg-[#1E3A5F] text-white px-6 py-7 sm:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-block px-3 py-1 text-xs font-semibold tracking-wide bg-blue-500/30 border border-blue-300/40 rounded-full mb-2">
+              2026년 개정 표준교재 · 2027년 국시원 CBT 기준
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">2027년도 요양보호사 자격시험(CBT)</h1>
+            <p class="text-blue-100 text-sm sm:text-base mt-1">실전 모의고사 및 자가학습 프로그램 (총 80문항 · 5지 선다형)</p>
+          </div>
+          <div class="text-right hidden sm:block">
+            <div class="text-xs text-blue-200">시험시간</div>
+            <div class="text-2xl font-bold">110분</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- 이어풀기 알림 배너 (저장된 진행 상태가 있을 때 표시) -->
+        <div id="resume-banner" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div>
+            <div class="font-semibold text-amber-900 text-sm">진행 중이던 시험 기록이 있습니다.</div>
+            <div id="resume-info" class="text-xs text-amber-700 mt-0.5"></div>
+          </div>
+          <div class="flex gap-2 w-full sm:w-auto">
+            <button onclick="resumeSavedExam()" class="flex-1 sm:flex-none px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold rounded-lg transition">
+              이어서 풀기
+            </button>
+            <button onclick="clearSavedExam()" class="px-3 py-2 bg-white border border-amber-300 hover:bg-amber-100 text-amber-800 text-sm rounded-lg transition">
+              삭제
+            </button>
+          </div>
+        </div>
+
+        <!-- 2027년 주요 변경사항 요약 카드 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <div class="text-xs font-semibold text-[#1E3A5F] mb-1">01. 시험시간 변경</div>
+            <div class="font-bold text-slate-800">1교시 통합 110분</div>
+            <p class="text-xs text-slate-600 mt-1">필기 35문항 + 실기 45문항(총 80문항)을 110분 동안 연속 응시합니다.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <div class="text-xs font-semibold text-[#1E3A5F] mb-1">02. 2026 개정 표준교재</div>
+            <div class="font-bold text-slate-800">최신 법령·제도 반영</div>
+            <p class="text-xs text-slate-600 mt-1">초고령사회 진입, 퇴원후돌봄군 신설, 등급 갱신 유효기간 개정 등이 반영되었습니다.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <div class="text-xs font-semibold text-[#1E3A5F] mb-1">03. 주요 용어 영어 병기</div>
+            <div class="font-bold text-slate-800">2027년 신규 적용</div>
+            <p class="text-xs text-slate-600 mt-1">주요용어집 기준 핵심 용어(LTCI, Pressure ulcer, Delirium 등)에 영어가 병기됩니다.</p>
+          </div>
+        </div>
+
+        <!-- 응시 설정 폼 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="candidate-name" class="block text-sm font-semibold text-slate-700 mb-1.5">수험자 이름</label>
+              <input id="candidate-name" type="text" value="응시자" maxlength="20"
+                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]"
+                placeholder="이름을 입력하세요" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">합격 기준 안내</label>
+              <div class="px-3.5 py-2.5 bg-blue-50 border border-blue-100 rounded-lg text-xs text-slate-700 leading-relaxed">
+                필기 <strong>21점/35점(60%) 이상</strong> <span class="text-blue-700 font-bold">AND</span> 실기 <strong>27점/45점(60%) 이상</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- 응시 모드 선택 -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">응시 모드 선택</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="exam-mode" value="real" checked class="peer sr-only" />
+                <div class="p-4 rounded-xl border-2 border-slate-200 peer-checked:border-[#1E3A5F] peer-checked:bg-blue-50/50 transition">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-slate-900">실전 CBT 모드</span>
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-[#1E3A5F] text-white">타이머 작동</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1.5">실제 시험처럼 110분 타이머가 작동하며, 최종 답안 제출 후 채점 및 해설을 확인합니다.</p>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="exam-mode" value="practice" class="peer sr-only" />
+                <div class="p-4 rounded-xl border-2 border-slate-200 peer-checked:border-[#1E3A5F] peer-checked:bg-blue-50/50 transition">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-slate-900">연습(학습) 모드</span>
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-600 text-white">즉시 해설</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1.5">시간 제한 없이 문제를 풀면서 문항마다 바로 정답과 상세 해설을 확인할 수 있습니다.</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 응시 범위 선택 -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">응시 범위 선택</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="exam-scope" value="all" checked class="peer sr-only" />
+                <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-[#1E3A5F] peer-checked:bg-blue-50/50 text-center transition">
+                  <div class="font-bold text-sm text-slate-800">전체 80문항</div>
+                  <div class="text-xs text-slate-500 mt-0.5">필기 35 + 실기 45 (110분)</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="exam-scope" value="written" class="peer sr-only" />
+                <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-[#1E3A5F] peer-checked:bg-blue-50/50 text-center transition">
+                  <div class="font-bold text-sm text-slate-800">필기 35문항만</div>
+                  <div class="text-xs text-slate-500 mt-0.5">요양보호론 1~35번 (50분)</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="exam-scope" value="practical" class="peer sr-only" />
+                <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-[#1E3A5F] peer-checked:bg-blue-50/50 text-center transition">
+                  <div class="font-bold text-sm text-slate-800">실기 45문항만</div>
+                  <div class="text-xs text-slate-500 mt-0.5">실기시험 36~80번 (60분)</div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 시작 버튼 -->
+        <button onclick="startNewExam()"
+          class="w-full py-4 bg-[#1E3A5F] hover:bg-[#162d4a] active:scale-[0.99] text-white font-bold text-lg rounded-xl shadow-md transition">
+          시험 시작하기
+        </button>
+
+        <!-- 이전 응시 기록 요약 -->
+        <div id="history-section" class="hidden pt-2 border-t border-slate-200">
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 class="text-sm font-bold text-slate-700">최근 응시 기록</h2>
+            <button onclick="clearHistory()" class="text-xs text-slate-400 hover:text-red-500 transition">기록 초기화</button>
+          </div>
+          <div id="history-list" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. 실제 CBT 시험 화면
+  ====================================================================== -->
+  <div id="exam-screen" class="hidden flex-1 flex flex-col h-screen overflow-hidden">
+    <!-- 상단 고정 헤더 -->
+    <header class="bg-[#1E3A5F] text-white px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 shadow-md z-20 shrink-0">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <span class="font-bold text-sm sm:text-base truncate">2027 요양보호사 CBT</span>
+        <span id="header-subject-badge" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-blue-500/40 border border-blue-300/40 shrink-0">
+          필기시험
+        </span>
+        <span id="header-candidate" class="hidden md:inline text-xs text-blue-200 truncate"></span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- 글자 크기 조절 -->
+        <div class="hidden sm:flex items-center bg-white/10 rounded-lg p-0.5 text-xs">
+          <button onclick="setFontSize('sm')" id="font-btn-sm" class="px-2 py-1 rounded-md hover:bg-white/20 transition">작게</button>
+          <button onclick="setFontSize('md')" id="font-btn-md" class="px-2 py-1 rounded-md bg-white text-[#1E3A5F] font-bold transition">보통</button>
+          <button onclick="setFontSize('lg')" id="font-btn-lg" class="px-2 py-1 rounded-md hover:bg-white/20 transition">크게</button>
+        </div>
+
+        <!-- 타이머 -->
+        <div id="timer-box" class="flex items-center gap-1.5 bg-white/15 px-3 py-1.5 rounded-lg font-mono text-sm sm:text-base font-bold">
+          <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span id="timer-display">110:00</span>
+        </div>
+
+        <!-- 모바일 OMR 토글 버튼 -->
+        <button onclick="toggleMobileOMR()" class="lg:hidden px-3 py-1.5 bg-white/15 hover:bg-white/25 rounded-lg text-xs font-semibold transition">
+          답안지
+        </button>
+
+        <!-- 답안 제출 버튼 -->
+        <button onclick="openSubmitModal()" class="px-3 sm:px-4 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold rounded-lg shadow transition">
+          답안 제출
+        </button>
+      </div>
+    </header>
+
+    <!-- 메인 2단 분할 영역 -->
+    <div class="flex-1 flex overflow-hidden relative">
+      <!-- 좌측 문제 영역 (약 70%) -->
+      <main class="flex-1 lg:w-[70%] flex flex-col overflow-hidden bg-[#f3f6fa]">
+        <div id="question-scroll-area" class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+          <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+            <!-- 문항 메타 정보 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span id="q-number-badge" class="inline-flex items-center justify-center px-3 py-1 rounded-lg bg-[#1E3A5F] text-white font-bold text-sm">
+                  문제 1
+                </span>
+                <span id="q-category-tag" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium">
+                  필기 · 요양보호 대상자 이해
+                </span>
+              </div>
+              <div class="flex items-center gap-2">
+                <!-- 모바일 글자크기 -->
+                <div class="flex sm:hidden items-center bg-slate-100 rounded-lg p-0.5 text-xs">
+                  <button onclick="setFontSize('sm')" class="px-1.5 py-0.5 rounded">가</button>
+                  <button onclick="setFontSize('md')" class="px-1.5 py-0.5 rounded font-bold">가</button>
+                  <button onclick="setFontSize('lg')" class="px-1.5 py-0.5 rounded text-sm font-bold">가</button>
+                </div>
+                <span id="q-bookmark-indicator" class="hidden text-amber-500 text-xs font-bold flex items-center gap-1">
+                  ★ 체크됨
+                </span>
+              </div>
+            </div>
+
+            <!-- 문제 지문 -->
+            <div id="q-stem" class="q-stem font-semibold text-slate-900 mt-5 mb-4 whitespace-pre-line"></div>
+
+            <!-- <보기> 박스 (필요시 표시) -->
+            <div id="q-box" class="hidden mb-5 p-4 bg-slate-50 border border-slate-300 rounded-xl text-sm sm:text-base text-slate-800 whitespace-pre-line leading-relaxed"></div>
+
+            <!-- 5지 선다 보기 -->
+            <div id="q-choices" class="space-y-2.5 mt-4"></div>
+
+            <!-- 연습 모드 즉시 해설 영역 -->
+            <div id="practice-explain-wrap" class="hidden mt-6 pt-5 border-t border-slate-200">
+              <button id="toggle-explain-btn" onclick="togglePracticeExplanation()"
+                class="px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg text-sm font-semibold transition">
+                정답 및 해설 보기
+              </button>
+              <div id="practice-explain-box" class="hidden mt-3 p-4 bg-emerald-50/70 border border-emerald-200 rounded-xl text-sm space-y-1.5">
+                <div id="practice-answer-text" class="font-bold text-emerald-900"></div>
+                <div id="practice-explain-text" class="text-slate-700 leading-relaxed"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 하단 고정 내비게이션 -->
+        <footer class="bg-white border-t border-slate-200 px-4 py-3 flex items-center justify-between gap-2 shrink-0">
+          <button id="btn-prev" onclick="moveQuestion(-1)"
+            class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-slate-800 font-semibold text-sm rounded-xl transition flex items-center gap-1">
+            <span>◀</span> 이전 문제
+          </button>
+
+          <button id="btn-bookmark" onclick="toggleBookmark()"
+            class="px-4 py-2.5 bg-white border border-slate-300 hover:bg-amber-50 text-slate-700 font-semibold text-sm rounded-xl transition flex items-center gap-1.5">
+            <span id="bookmark-star">☆</span>
+            <span class="hidden sm:inline">나중에 볼 문제 체크</span>
+            <span class="sm:hidden">체크</span>
+          </button>
+
+          <button id="btn-next" onclick="moveQuestion(1)"
+            class="px-4 py-2.5 bg-[#1E3A5F] hover:bg-[#162d4a] disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm rounded-xl transition flex items-center gap-1">
+            다음 문제 <span>▶</span>
+          </button>
+        </footer>
+      </main>
+
+      <!-- 우측 OMR 답안 표기란 (데스크톱 고정 / 모바일 드로어) -->
+      <aside id="omr-panel"
+        class="hidden lg:flex flex-col w-full max-w-sm lg:w-[30%] lg:max-w-none bg-white border-l border-slate-200 fixed lg:static inset-y-0 right-0 z-30 shadow-2xl lg:shadow-none">
+        <!-- OMR 상단 요약 -->
+        <div class="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+          <div>
+            <h2 class="font-bold text-slate-800 text-sm">OMR 답안 표기란</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              안 푼 문제: <strong id="omr-unanswered" class="text-red-600">80</strong> / <span id="omr-total">80</span>
+            </p>
+          </div>
+          <button onclick="toggleMobileOMR()" class="lg:hidden p-2 text-slate-500 hover:text-slate-800 rounded-lg">
+            ✕
+          </button>
+        </div>
+
+        <!-- 필터 탭 -->
+        <div class="grid grid-cols-3 gap-1 p-2 bg-slate-100 border-b border-slate-200 text-xs font-semibold">
+          <button onclick="setOMRFilter('all')" id="omr-tab-all" class="py-1.5 rounded-lg bg-white text-[#1E3A5F] shadow-sm transition">전체</button>
+          <button onclick="setOMRFilter('unanswered')" id="omr-tab-unanswered" class="py-1.5 rounded-lg text-slate-600 hover:bg-white/60 transition">안 푼 문제</button>
+          <button onclick="setOMRFilter('bookmarked')" id="omr-tab-bookmarked" class="py-1.5 rounded-lg text-slate-600 hover:bg-white/60 transition">체크(★)</button>
+        </div>
+
+        <!-- 번호표 스크롤 영역 -->
+        <div id="omr-grid-container" class="flex-1 overflow-y-auto p-3.5 space-y-4"></div>
+
+        <!-- OMR 하단 범례 -->
+        <div class="p-3 border-t border-slate-200 bg-slate-50 text-[11px] text-slate-500 flex items-center justify-around">
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#1E3A5F] inline-block"></span> 현재</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-blue-100 border border-blue-400 inline-block"></span> 표기완료</span>
+          <span class="flex items-center gap-1"><span class="text-amber-500 font-bold">★</span> 체크</span>
+        </div>
+      </aside>
+      <!-- 모바일 OMR 백드롭 -->
+      <div id="omr-backdrop" onclick="toggleMobileOMR()" class="hidden lg:hidden fixed inset-0 bg-black/40 z-20"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       3. 채점 결과 및 오답노트 화면
+  ====================================================================== -->
+  <div id="result-screen" class="hidden flex-1 p-4 sm:p-6 lg:p-8">
+    <div class="max-w-5xl mx-auto space-y-6">
+      <!-- 합격/불합격 대형 결과 카드 -->
+      <div id="result-hero" class="rounded-2xl shadow-lg p-6 sm:p-8 text-white">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div id="result-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white/20 mb-2">채점 완료</div>
+            <h1 id="result-title" class="text-2xl sm:text-3xl font-bold"></h1>
+            <p id="result-subtitle" class="text-sm sm:text-base opacity-90 mt-1"></p>
+          </div>
+          <div class="flex items-center gap-4 bg-black/15 rounded-xl px-5 py-3.5">
+            <div class="text-center">
+              <div class="text-xs opacity-80">총점</div>
+              <div id="result-total-score" class="text-2xl sm:text-3xl font-bold">0 / 80</div>
+            </div>
+            <div class="w-px h-10 bg-white/25"></div>
+            <div class="text-center">
+              <div class="text-xs opacity-80">소요시간</div>
+              <div id="result-elapsed" class="text-lg sm:text-xl font-bold font-mono">00:00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 과목별 점수 카드 -->
+        <div id="result-subject-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6"></div>
+      </div>
+
+      <!-- 액션 버튼 -->
+      <div class="flex flex-wrap gap-3">
+        <button id="btn-retry-wrong" onclick="retryWrongQuestions()"
+          class="px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm rounded-xl shadow transition">
+          오답만 다시 풀기
+        </button>
+        <button onclick="goToStartScreen()"
+          class="px-5 py-3 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-sm rounded-xl shadow-sm transition">
+          처음으로 돌아가기
+        </button>
+      </div>
+
+      <!-- 세부 영역별 정답률 막대 그래프 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <h2 class="text-base font-bold text-slate-800 mb-4">세부 영역별 정답률 분석</h2>
+        <div id="category-stats" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- 문항별 리뷰 리스트 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-200">
+          <h2 class="text-base font-bold text-slate-800">문항별 상세 해설 및 오답노트</h2>
+          <div class="flex gap-1.5 text-xs font-semibold">
+            <button onclick="setReviewFilter('all')" id="rev-tab-all" class="px-3 py-1.5 rounded-lg bg-[#1E3A5F] text-white transition">전체</button>
+            <button onclick="setReviewFilter('wrong')" id="rev-tab-wrong" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">오답만</button>
+            <button onclick="setReviewFilter('bookmarked')" id="rev-tab-bookmarked" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">체크(★)만</button>
+          </div>
+        </div>
+        <div id="review-list" class="space-y-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       커스텀 모달 (답안 제출 확인 / 알림용 - alert/confirm 미사용)
+  ====================================================================== -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 space-y-4">
+      <h3 id="modal-title" class="text-lg font-bold text-slate-900"></h3>
+      <p id="modal-message" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
+      <div id="modal-actions" class="flex justify-end gap-2 pt-2"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       2027년도 요양보호사 자격시험(CBT) 80문항 데이터
+       - 1~35번: 필기시험 (요양보호론) / 2026년 개정 표준교재 1부~2부 및 2027 안내서
+       - 36~80번: 실기시험 / 2026년 개정 표준교재 3부~4부
+       - answer: 0~4 (0=①, 1=②, 2=③, 3=④, 4=⑤)
+    ========================================================================= */
+    const ALL_QUESTIONS = [
+      // ==================== 필기시험 (1 ~ 35) ====================
+      {
+        id: 1, subject: 'written', category: '노인복지와 장기요양제도',
+        stem: '[국시원 공식 예시문항] 치매·중풍 등으로 심신에 상당한 장애가 있는 노인에게 가정과 같은 주거여건, 급식, 요양, 일상생활에 필요한 편의를 제공하며, 입소정원이 9인 이하인 노인의료복지시설은?',
+        choices: ['양로시설', '노인복지관', '노인복지주택', '노인요양시설', '노인요양공동생활가정'],
+        answer: 4,
+        explanation: '노인복지법상 노인의료복지시설 중 입소자 10명 이상은 노인요양시설, 입소자 5명 이상 9명 이하로 가정과 같은 주거여건을 제공하는 시설은 노인요양공동생활가정입니다.'
+      },
+      {
+        id: 2, subject: 'written', category: '노화와 건강증진',
+        stem: '[국시원 공식 예시문항] 다음의 방법으로 관리해야 하는 감염성 질환은?',
+        box: '• 처방받은 연고를 밤에 바른 뒤, 다음 날 아침에 씻어 낸다.\n• 사용한 침구류는 뜨거운 물에 세탁하여 햇볕에 충분히 말린다.\n• 가족들도 반드시 함께 치료를 받는다.',
+        choices: ['옴(Scabies)', '머릿니(Head lice)', '피부습진', '대상포진(Herpes zoster)', '알레르기성 피부염'],
+        answer: 0,
+        explanation: '옴(Scabies)은 옴진드기가 가장 활동적인 밤에 처방 연고를 목에서 발끝까지 바르고 다음 날 아침에 씻어내며, 접촉한 가족·동거인·요양보호사 모두 증상 유무와 관계없이 동시 치료해야 합니다.'
+      },
+      {
+        id: 3, subject: 'written', category: '요양보호 대상자 이해',
+        stem: '노화의 3가지 영역(Breen) 중 노인의 심리적 특성으로 옳은 것은?',
+        choices: [
+          '새로운 변화를 적극적으로 수용하는 경향이 증가한다.',
+          '질문에 즉각적으로 결단하여 대답하는 경향이 강해진다.',
+          '자신에게 익숙한 습관적 태도나 방법을 고수하는 경직성(Inflexibility)이 증가한다.',
+          '심적 에너지가 내면에서 바깥 사회생활로 향하는 외향성이 증가한다.',
+          '오랫동안 사용해 오던 친근한 사물에 대한 애착심이 감소한다.'
+        ],
+        answer: 2,
+        explanation: '노년기에는 경직성(Inflexibility), 조심성, 내향성, 친근한 사물에 대한 애착심, 생에 대한 회고, 유산을 남기려는 경향, 의존성이 증가합니다.'
+      },
+      {
+        id: 4, subject: 'written', category: '요양보호 대상자 이해',
+        stem: '우리나라의 고령화 추세 및 노인 가구 형태 변화에 관한 설명으로 옳은 것은?',
+        choices: [
+          '우리나라는 2024년 12월 65세 이상 노인인구가 20%를 넘어 초고령 사회(Super-aged society)에 진입하였다.',
+          '전체 인구 대비 65세 이상 인구가 14% 이상 20% 미만인 사회를 고령화 사회라고 한다.',
+          '노인 부모가 자녀와 같은 집에 살며 전적으로 부양받는 형태를 수정확대가족이라고 한다.',
+          '연령이 높아질수록 노인 부부가구 비율이 증가하고 자녀동거가구 비율은 감소한다.',
+          '노인 1인 가구의 비율은 2008년 이후 지속적으로 감소하고 있다.'
+        ],
+        answer: 0,
+        explanation: '65세 이상 인구가 7% 이상이면 고령화 사회, 14% 이상이면 고령 사회, 20% 이상이면 초고령 사회(Super-aged society)이며 우리나라는 2024년 12월 초고령사회에 진입했습니다. 수정확대가족은 자녀와 근거리에 따로 살며 보살핌을 받는 형태입니다.'
+      },
+      {
+        id: 5, subject: 'written', category: '요양보호 대상자 이해',
+        stem: '에릭슨(Erikson)의 생애주기 발달단계 중 노년기에 경험하는 심리적 위기와 실천적 함의로 옳은 것은?',
+        choices: [
+          '근면성 대 열등감 — 직업 훈련에 집중해야 한다.',
+          '친밀감 대 고립감 — 이성 교제를 제한해야 한다.',
+          '생산성 대 자아침체 — 은퇴 후 사회활동을 중단한다.',
+          '통합 대 절망 — 일회적 만남이 아닌 반복적 만남을 통해 노인의 특성을 파악해야 한다.',
+          '자율 대 의심 — 대상자의 모든 일상생활을 요양보호사가 대신 수행한다.'
+        ],
+        answer: 3,
+        explanation: '노년기는 "통합 대 절망"을 경험하는 시기로, 특정 시점의 일회적 만남으로 일반화하지 말고 정기·수시 형태의 반복적 만남을 통해 파악하는 것이 바람직합니다.'
+      },
+      {
+        id: 6, subject: 'written', category: '요양보호 대상자 이해',
+        stem: '톰 킷우드(Tom Kitwood)가 제시한 인간 중심 돌봄(Person-centered care)에서 지양해야 할 "악성사회심리"에 해당하지 않는 것은?',
+        choices: ['어린애 취급한다.', '능력을 제한한다.', '재촉하거나 중단시킨다.', '바보 취급하거나 무시한다.', '개인의 선호와 자율성을 존중한다.'],
+        answer: 4,
+        explanation: '톰 킷우드의 악성사회심리는 속이기, 어린애 취급, 능력 제한, 무시, 강요, 재촉, 차별, 모욕 등 대상자의 존엄을 해치는 태도를 말합니다. 개인의 선호와 자율성 존중은 인간 중심 돌봄의 핵심입니다.'
+      },
+      {
+        id: 7, subject: 'written', category: '요양보호 대상자 이해',
+        stem: '인간다움(Humanitude) 돌봄의 4가지 핵심 실천 원칙에 관한 설명으로 옳은 것은?',
+        choices: [
+          '대면하기: 대상자보다 높은 위치에서 내려다보며 짧게 힐끗 본다.',
+          '말하기: 무언가 이야기를 한 후 대상자가 이해할 수 있도록 최소 3초 이상 기다린다.',
+          '접촉하기: 손바닥 전체가 아닌 손가락 끝으로 강하게 붙잡는다.',
+          '일어서게 하기: 낙상 위험이 있으므로 걸을 수 있는 대상자도 휠체어에 태운다.',
+          '말하기: 치매나 무의식 대상자에게는 반응이 없으므로 조용히 서비스만 제공한다.'
+        ],
+        answer: 1,
+        explanation: '인간다움 돌봄 4원칙은 ① 대면하기(정면·같은 눈높이), ② 말하기(긍정형 문장, 최소 3초 기다리기, 반응 없어도 말 걸기), ③ 접촉하기(손바닥 전체로 감싸듯), ④ 일어서게 하기(하루 최소 20분 서기/걷기)입니다.'
+      },
+      {
+        id: 8, subject: 'written', category: '노인복지와 장기요양제도',
+        stem: '1991년 유엔총회에서 채택한 "노인을 위한 유엔의 원칙" 5가지 중 다음 내용에 해당하는 원칙은?',
+        box: '• 사회에 통합되어야 하고, 노인복지정책의 형성과 시행에 적극적으로 참여한다.\n• 지식과 기술을 젊은 세대와 공유하고 자원봉사자로서 활동할 수 있어야 한다.',
+        choices: ['독립의 원칙', '참여의 원칙', '보호의 원칙', '자아실현의 원칙', '존엄의 원칙'],
+        answer: 1,
+        explanation: '정책 형성·시행 참여, 세대 간 지식·기술 공유, 자원봉사 활동, 사회운동 및 단체 조직은 "참여의 원칙"에 해당합니다.'
+      },
+      {
+        id: 9, subject: 'written', category: '노인복지와 장기요양제도',
+        stem: '2026년 3월 새롭게 추가된 노인맞춤돌봄서비스 대상자 군으로, 급성기병원이나 요양병원 등에서 퇴원 후 일정기간 집중돌봄(월 44시간 이하)이 필요한 노인을 대상으로 하는 것은?',
+        choices: ['일반돌봄군', '중점돌봄군', '퇴원후돌봄군', '특화서비스군', '인지지원군'],
+        answer: 2,
+        explanation: '2026년 개정 표준교재에 반영된 노인맞춤돌봄서비스는 일반돌봄군(월 16시간 미만), 중점돌봄군(월 20~40시간 미만) 외에 2026.3 신설된 퇴원후돌봄군(월 44시간 이하 퇴원환자 단기집중서비스)이 있습니다.'
+      },
+      {
+        id: 10, subject: 'written', category: '노인복지와 장기요양제도',
+        stem: '노인장기요양보험(LTCI) 제도의 보험자, 급여 대상자 및 인정 절차에 관한 설명으로 옳은 것은?',
+        choices: [
+          '노인장기요양보험사업의 보험자는 보건복지부이다.',
+          '65세 미만자는 노인성 질병이 있더라도 장기요양급여 대상자가 될 수 없다.',
+          '3개월 이상 혼자서 일상생활을 수행하기 어렵다고 인정되면 수급자가 된다.',
+          '장기요양인정 등급판정은 신청서 제출일로부터 원칙적으로 30일 이내에 완료한다.',
+          '방문조사는 장기요양기관의 요양보호사가 직접 실시한다.'
+        ],
+        answer: 3,
+        explanation: '보험자는 국민건강보험공단이며, 65세 이상 또는 65세 미만 노인성 질병자로 6개월 이상 일상생활 수행이 어려운 자가 대상입니다. 방문조사는 공단 직원이 실시하며 등급판정은 30일 이내 완료합니다.'
+      },
+      {
+        id: 11, subject: 'written', category: '노인복지와 장기요양제도',
+        stem: '장기요양인정 점수별 등급 및 2025년 7월 개정된 갱신 유효기간(직전 등급과 동일 판정 시)의 연결로 옳은 것은?',
+        choices: [
+          '1등급(95점 이상) — 5년',
+          '2등급(75점 이상 95점 미만) — 3년',
+          '3등급(60점 이상 75점 미만) — 2년',
+          '4등급(51점 이상 60점 미만) — 3년',
+          '5등급(45점 이상 51점 미만) — 4년'
+        ],
+        answer: 0,
+        explanation: '2025.7.1 개정 노인장기요양보험법 시행령에 따라 갱신 시 직전과 동일 등급 판정 유효기간은 1등급 5년, 2~4등급 4년, 5등급·인지지원등급 2년입니다.'
+      },
+      {
+        id: 12, subject: 'written', category: '노인복지와 장기요양제도',
+        stem: '노인장기요양보험의 급여 종류 및 재원조달(본인부담률)에 관한 설명으로 옳은 것은?',
+        choices: [
+          '특별현금급여 중 현재 시행 중인 급여는 특례요양비뿐이다.',
+          '일반 대상자의 재가급여 본인부담률은 20%, 시설급여는 15%이다.',
+          '국민기초생활수급권자는 법정 본인부담금이 면제된다.',
+          '국가는 보험료 예상 수입액의 10%를 국고에서 부담한다.',
+          '방문간호는 요양보호사가 단독으로 제공할 수 있는 재가급여이다.'
+        ],
+        answer: 2,
+        explanation: '특별현금급여는 현재 가족요양비만 시행 중이며, 본인부담률은 재가 15%, 시설 20%, 국민기초생활수급권자는 면제입니다. 국고지원은 보험료 예상 수입액의 20%입니다.'
+      },
+      {
+        id: 13, subject: 'written', category: '노인복지와 장기요양제도',
+        stem: '가정이나 시설, 지역사회에서 학대를 당하거나 소외되고 차별받는 대상자를 위해 대상자의 입장에서 편들어 주고 지켜주는 요양보호사의 역할은?',
+        choices: ['관찰자(Observer)', '정보 전달자', '동기 유발자', '옹호자(Advocate)', '숙련된 수발자'],
+        answer: 3,
+        explanation: '학대받거나 소외·차별받는 대상자의 입장에서 권익을 대변하고 지켜주는 역할은 옹호자(Advocate)입니다.'
+      },
+      {
+        id: 14, subject: 'written', category: '노인복지와 장기요양제도',
+        stem: '노인장기요양보험법상 수급자(보호자)가 요양보호사에게 요구해서는 안 되는 금지행위와 법적 벌칙으로 옳은 것은?',
+        choices: [
+          '수급자의 가족을 위한 식사준비 및 김장 도움은 요구할 수 있다.',
+          '수급자 가족의 가게 청소나 배달 업무는 가사지원에 포함된다.',
+          '업무상 알게 된 비밀을 누설한 자는 2년 이하의 징역 또는 2천만 원 이하의 벌금에 처한다.',
+          '영리를 목적으로 본인부담금을 면제·감경한 경우 500만 원 이하의 과태료만 부과된다.',
+          '급여제공자료를 거짓으로 작성한 경우 처벌 규정이 없다.'
+        ],
+        answer: 2,
+        explanation: '비밀누설 금지, 본인부담금 면제·감경 금지, 수급자 유인·알선 금지 위반은 모두 2년 이하의 징역 또는 2천만 원 이하의 벌금에 처합니다. 가족만을 위한 행위·생업 지원·텃밭 매기 등은 요구 금지행위입니다.'
+      },
+      {
+        id: 15, subject: 'written', category: '노인의 인권과 보호',
+        stem: '시설 생활노인의 "신체구속을 받지 않을 권리"에 따라 불가피하게 일시적 신체 제한이 허용될 수 있는 3가지 요건으로 옳은 것은?',
+        choices: [
+          '편의성, 경제성, 효율성',
+          '절박성, 비대체성, 일시성',
+          '지속성, 강제성, 비밀성',
+          '개별성, 자율성, 영구성',
+          '신속성, 포괄성, 일관성'
+        ],
+        answer: 1,
+        explanation: '생명·신체에 위험을 초래할 가능성이 현저히 높고(절박성), 대체할 간호·돌봄 방법이 없으며(비대체성), 증상 완화를 위해 일시적(일시성)인 경우에만 본인·보호자 동의를 얻어 기록 후 제한할 수 있습니다.'
+      },
+      {
+        id: 16, subject: 'written', category: '노인의 인권과 보호',
+        stem: '노인학대의 유형 중 다음 사례에 해당하는 것은?',
+        box: '• 거동이 불편한 치매 노인을 홀로 거주하게 하고 식사와 배변 처리를 방치함\n• 필요한 보장구(보청기, 틀니 등)나 의료적 처치를 제공하지 않아 욕창이 발생함',
+        choices: ['신체적 학대(Physical abuse)', '정서적 학대(Emotional abuse)', '경제적 학대(Financial abuse)', '방임(Neglect)', '자기방임(Self-neglect)'],
+        answer: 3,
+        explanation: '보호자나 부양의무자가 책임·의무를 거부·불이행하여 의식주 및 의료를 적절히 제공하지 않는 것은 방임(Neglect)입니다. 노인 스스로 포기하는 경우는 자기방임(Self-neglect)입니다.'
+      },
+      {
+        id: 17, subject: 'written', category: '노인의 인권과 보호',
+        stem: '노인복지법상 노인학대 신고의무자 및 신고 절차에 관한 설명으로 옳은 것은?',
+        choices: [
+          '요양보호사는 직무상 노인학대를 알게 된 경우 즉시 신고해야 하는 신고의무자이다.',
+          '신고의무자가 노인학대를 신고하지 않은 경우 100만 원 이하의 과태료가 부과된다.',
+          '노인학대 신고 전용전화는 노인보호전문기관 1350번이다.',
+          '신고자의 신분은 학대행위자의 요청이 있을 경우 공개할 수 있다.',
+          '가정 내 노인학대는 가족 문제이므로 신고 대상에서 제외된다.'
+        ],
+        answer: 0,
+        explanation: '요양보호사 등 장기요양기관 종사자는 법정 신고의무자이며, 미신고 시 500만 원 이하의 과태료가 부과됩니다. 신고전화는 노인보호전문기관 1577-1389, 경찰 112 등입니다.'
+      },
+      {
+        id: 18, subject: 'written', category: '요양보호사의 인권보호와 자기계발',
+        stem: '요양보호사의 법적 권익보호(산업안전보건법 및 산업재해보상보험법)에 관한 설명으로 옳은 것은?',
+        choices: [
+          '산업재해가 발생할 급박한 위험이 있어도 관리자의 사전 승인 없이는 작업을 중지할 수 없다.',
+          '산재 요양으로 휴업하는 기간과 치료 종결 후 30일간은 해고할 수 없다.',
+          '산재 보험급여는 퇴직하거나 사업장이 폐업하면 지급이 중단된다.',
+          '산재 보험급여에는 근로소득세가 부과된다.',
+          '요양보호사의 감정노동이나 직무스트레스로 인한 정신적 재해는 산재에 해당하지 않는다.'
+        ],
+        answer: 1,
+        explanation: '산업안전보건법 제52조에 따라 급박한 위험 시 작업중지권이 보장되며, 산재보상보험법상 산재 휴업기간 및 치료 종결 후 30일간 해고가 금지됩니다. 또한 보험급여는 비과세·압류금지이며 퇴직·폐업과 무관하게 지급됩니다.'
+      },
+      {
+        id: 19, subject: 'written', category: '요양보호사의 인권보호와 자기계발',
+        stem: '방문요양 중 대상자가 요양보호사의 손을 붙잡고 쓰다듬으며 성적 수치심을 주는 농담을 반복할 때의 올바른 대처 방법은?',
+        choices: [
+          '어르신이므로 기분이 상하지 않게 웃어넘긴다.',
+          '감정적으로 화를 내며 그 자리에서 즉시 서비스를 영구 종료한다.',
+          '단호하게 거부의사를 표현하고 기관 관리책임자에게 보고하며, 반복 시 녹취나 일지를 기록한다.',
+          '대상자 가족에게 요양보호사가 직접 전화하여 금전적 보상을 요구한다.',
+          '성희롱 예방교육은 3년에 1회 이상 실시하도록 건의한다.'
+        ],
+        answer: 2,
+        explanation: '성희롱 발생 시 감정적 대응을 삼가고 단호히 거부 의사를 밝힌 뒤 기관 담당자에게 보고해야 합니다. 상습적일 경우 녹취·일지를 기록하며, 성희롱 예방교육은 연 1회 이상 실시해야 합니다.'
+      },
+      {
+        id: 20, subject: 'written', category: '요양보호사의 인권보호와 자기계발',
+        stem: '보호자가 사용했던 기저귀를 말려서 다시 사용하라고 강요하여 대상자 회음부에 염증이 생겼다. 요양보호사가 이를 거부해야 하는 근거가 되는 직업윤리 원칙은?',
+        choices: ['무해성의 원칙(Principle of non-maleficence)', '비밀유지의 원칙', '자기결정의 원칙', '공정경쟁의 원칙', '신속보고의 원칙'],
+        answer: 0,
+        explanation: '의도적으로 해를 입히거나 해를 입힐 위험이 있는 행위를 하지 말아야 한다는 "무해성의 원칙"에 따라 사용했던 기저귀 재사용 요구는 단호히 설명하고 거절해야 합니다.'
+      },
+      {
+        id: 21, subject: 'written', category: '요양보호사의 인권보호와 자기계발',
+        stem: '요양보호사에게 흔한 근골격계 질환인 수근관증후군(Carpal tunnel syndrome)의 자가진단법으로 옳은 것은?',
+        choices: [
+          '양팔을 머리 위로 쭉 뻗어 30초간 유지할 때 어깨 통증이 있는지 확인한다.',
+          '양측 손등을 맞대고 손목을 구부려 미는 동작을 최소 1분 유지할 때 손저림이 심해지는지 확인한다.',
+          '바로 누워 무릎을 굽히고 엉덩이를 들어 올려 허리 방사통을 확인한다.',
+          '목을 뒤로 젖히고 1분간 유지할 때 어지럼증이 있는지 확인한다.',
+          '팔꿈치를 펴고 주먹을 쥔 채 손목을 뒤로 젖혀 팔꿈치 바깥쪽 통증을 확인한다.'
+        ],
+        answer: 1,
+        explanation: '수근관증후군(팔렌 검사)은 양측 손등을 맞대고 손목을 굽혀 미는 동작을 최소 1분간 유지했을 때 손바닥과 엄지~넷째 손가락에 저림 증상이 심해지면 의심할 수 있습니다.'
+      },
+      {
+        id: 22, subject: 'written', category: '노화와 건강증진',
+        stem: '노인성 질환의 일반적인 특성으로 옳은 것은?',
+        choices: [
+          '단독으로 발생하는 경우가 대부분이며 다른 질병을 동반하지 않는다.',
+          '초기 증상이 뚜렷하여 정상적인 노화 과정과 쉽게 구분된다.',
+          '신장의 배설 능력이 저하되어 약물 성분이 체내에 오래 남아 중독되기 쉽다.',
+          '가벼운 폐렴이나 설사에서는 의식장애가 거의 나타나지 않는다.',
+          '질병이 치유되면 일상생활 수행능력이 즉시 발병 전으로 회복된다.'
+        ],
+        answer: 2,
+        explanation: '노인은 신장의 소변 농축·배설 능력이 저하되어 약물에 민감하고 중독되기 쉽습니다. 또한 복합 질환이 흔하고 증상이 애매하며 가벼운 질환에도 의식장애가 잘 나타납니다.'
+      },
+      {
+        id: 23, subject: 'written', category: '노화와 건강증진',
+        stem: '소화기계 노화에 따른 변화와 주요 질환 관리에 관한 설명으로 옳은 것은?',
+        choices: [
+          '단맛과 짠맛은 잘 느끼게 되고 쓴맛과 신맛에 둔해진다.',
+          '위궤양(Gastric ulcer) 진단 시 새벽 1~2시 속쓰림이 나타날 수 있으며 금연이 필수적이다.',
+          '설사가 날 때는 장운동을 촉진하는 고섬유소 음식과 카페인 음료를 섭취한다.',
+          '설사가 나면 원인과 상관없이 즉시 지사제를 다량 복용한다.',
+          '변비 예방을 위해 수분 섭취를 줄이고 하제를 매일 복용한다.'
+        ],
+        answer: 1,
+        explanation: '노인은 짠맛·단맛에 둔해지고 쓴맛·신맛을 잘 느낍니다. 위궤양은 새벽 속쓰림이 특징이며 절대 금연해야 합니다. 설사 시 수분을 보충하되 지사제 남용을 피해야 합니다.'
+      },
+      {
+        id: 24, subject: 'written', category: '노화와 건강증진',
+        stem: '호흡기계 질환인 폐결핵(Pulmonary tuberculosis) 및 만성기관지염 관리 방법으로 옳은 것은?',
+        choices: [
+          '폐결핵은 항결핵제를 복용하다 증상이 호전되면 즉시 중단한다.',
+          '폐결핵은 공기를 통해 전파되므로 결핵 환자가 사용한 식기류는 모두 소각한다.',
+          '결핵균은 햇빛에 약하므로 침구류를 일광소독하는 것이 중요하다.',
+          '만성기관지염 대상자에게는 매우 뜨겁거나 차가운 음식을 제공한다.',
+          '천식(Bronchial asthma) 발작 시 찬 공기를 깊게 들이마시게 한다.'
+        ],
+        answer: 2,
+        explanation: '결핵균은 직사광선에 약해 침구류 일광소독이 효과적입니다. 항결핵제는 임의 중단 시 내성이 생기므로 처방 기간 끝까지 복용해야 하며, 호흡기 전파 질환이므로 물건 공동 사용 자체는 큰 문제가 없습니다.'
+      },
+      {
+        id: 25, subject: 'written', category: '노화와 건강증진',
+        stem: '심혈관계 질환인 고혈압(Hypertension)과 동맥경화증 관리에 관한 설명으로 옳은 것은?',
+        choices: [
+          '고혈압은 두통 등 자각 증상이 있을 때만 혈압약을 복용한다.',
+          '혈압이 정상으로 조절되면 혈압약 복용을 중단해도 된다.',
+          '본태성 고혈압은 전체 고혈압의 90~95%를 차지하며 저염식·금연·규칙적 운동이 중요하다.',
+          '심부전(Heart failure) 대상자는 부종 예방을 위해 염분과 수분을 많이 섭취한다.',
+          '철분 결핍성 빈혈 대상자는 철분제와 녹차를 함께 복용하여 흡수를 돕는다.'
+        ],
+        answer: 2,
+        explanation: '고혈압은 증상이 없어도, 혈압이 조절되어도 의사의 처방에 따라 꾸준히 약을 복용해야 합니다. 빈혈 시 철분제는 비타민 C와 함께 복용하면 흡수가 잘 됩니다.'
+      },
+      {
+        id: 26, subject: 'written', category: '노화와 건강증진',
+        stem: '근골격계 질환인 골다공증(Osteoporosis)과 퇴행성 관절염(Osteoarthritis)의 관리 방법으로 옳은 것은?',
+        choices: [
+          '골다공증 예방을 위해 햇볕을 피하고 실내에서만 생활한다.',
+          '골다공증 대상자는 근육과 뼈에 힘을 주는 체중부하운동과 칼슘·비타민 D 섭취가 도움이 된다.',
+          '퇴행성 관절염 대상자는 관절에 강한 충격을 주는 등산과 계단 오르기를 매일 한다.',
+          '퇴행성 관절염의 아침 관절 경직은 보통 3시간 이상 지속된다.',
+          '고관절 골절 시에는 수술 없이 침상 안정만 유지하는 것이 원칙이다.'
+        ],
+        answer: 1,
+        explanation: '골다공증은 칼슘·비타민 D 섭취, 자외선 쬐기, 체중부하운동(걷기 등)이 도움됩니다. 퇴행성 관절염은 수영·평평한 길 걷기 등 관절 부담이 적은 운동이 좋으며 아침 경직은 보통 30분 이내 풀립니다.'
+      },
+      {
+        id: 27, subject: 'written', category: '노화와 건강증진',
+        stem: '기침, 웃음, 재채기, 달리기 등 복부 내 압력이 증가할 때 자신의 의지와 상관없이 소변이 흘러나오는 요실금(Urinary incontinence) 유형은?',
+        choices: ['복압성 요실금', '절박성 요실금', '역류성 요실금', '기능성 요실금', '혼합성 요실금'],
+        answer: 0,
+        explanation: '기침·웃음·재채기 등 복압 상승으로 소변이 나오는 것은 복압성 요실금입니다. 소변이 마렵자마자 나오는 것은 절박성, 가득 찬 방광에서 넘치는 것은 역류성, 이동 장애로 인한 것은 기능성 요실금입니다.'
+      },
+      {
+        id: 28, subject: 'written', category: '노화와 건강증진',
+        stem: '욕창(Pressure ulcer)의 단계별 증상 및 예방 관리 방법으로 옳은 것은?',
+        choices: [
+          '천골부위 압박을 줄이기 위해 도넛 모양의 베개를 적극 사용한다.',
+          '피부가 습하지 않도록 파우더를 두껍게 뿌려준다.',
+          '침대에서는 적어도 2시간마다, 의자나 휠체어에서는 1시간마다 체위를 변경한다.',
+          '3단계 욕창은 피부가 분홍색을 띠고 누르면 일시적으로 하얗게 변하는 상태이다.',
+          '혈액순환을 위해 뜨거운 물주머니를 욕창 부위에 직접 대어준다.'
+        ],
+        answer: 2,
+        explanation: '욕창 예방을 위해 침대는 2시간마다, 의자/휠체어는 1시간마다 자세를 변경합니다. 도넛 베개(순환 방해), 파우더(땀구멍 막힘), 뜨거운 물주머니(화상 위험)는 사용하지 않습니다.'
+      },
+      {
+        id: 29, subject: 'written', category: '노화와 건강증진',
+        stem: '감각기계 주요 질환인 백내장(Cataract)과 녹내장(Glaucoma)에 관한 설명으로 옳은 것은?',
+        choices: [
+          '백내장은 안압 상승으로 시신경이 손상되어 좁은 시야를 보이는 질환이다.',
+          '녹내장은 수정체가 혼탁해져 동공이 하얗게 변하는 질환이다.',
+          '녹내장 대상자는 안압을 높이는 물구나무서기나 윗몸 일으키기, 목이 조이는 복장을 피해야 한다.',
+          '노인성 난청은 여성에게 더 흔하며 저음보다 고음이 더 잘 들린다.',
+          '시각 노화의 황화현상으로 노인은 노란색과 빨간색 구분을 가장 어려워한다.'
+        ],
+        answer: 2,
+        explanation: '녹내장은 안압 상승으로 시신경이 손상되므로 목이 편한 복장을 하고 머리로 피가 몰리거나 복압이 오르는 운동을 피해야 합니다. 백내장은 수정체 혼탁 질환이며, 황화현상은 보라·남색·파란색 구분을 어렵게 합니다.'
+      },
+      {
+        id: 30, subject: 'written', category: '노화와 건강증진',
+        stem: '당뇨병(Diabetes) 대상자의 저혈당 증상 및 발 관리 원칙으로 옳은 것은?',
+        choices: [
+          '저혈당 시에는 배뇨 증가, 갈증, 피로감이 주로 나타난다.',
+          '당뇨병 대상자는 발톱을 둥글게 바짝 깎아 상처를 예방한다.',
+          '식은땀, 어지럼증, 시야 몽롱 등 저혈당 증상이 나타나면 신속히 보고하고 당분을 보충한다.',
+          '인슐린 주사약은 주사가 번거로울 경우 입으로 복용해도 동일한 효과가 있다.',
+          '발이 차가울 때는 전기장판이나 핫팩을 발에 직접 대어 보온한다.'
+        ],
+        answer: 2,
+        explanation: '저혈당 증상은 식은땀, 두통, 시야 몽롱, 어지럼증 등입니다. 발톱은 일자로 자르고 양말을 착용하며 화상 위험이 있는 열기구 노출을 금합니다. 인슐린은 위장관에서 파괴되므로 반드시 주사로 투여합니다.'
+      },
+      {
+        id: 31, subject: 'written', category: '노화와 건강증진',
+        stem: '치매(Dementia)와 섬망(Delirium)을 비교한 설명으로 옳은 것은?',
+        choices: [
+          '섬망은 서서히 발병하여 만성적으로 진행되는 질환이다.',
+          '섬망은 수 시간~수일에 걸쳐 급격히 발생하며, 원인을 교정하면 대체로 회복된다.',
+          '치매는 초기부터 의식 수준과 주의 집중력이 급격히 저하된다.',
+          '섬망은 신체 생리적 변화가 적고 수면 양상이 일정하다.',
+          '치매는 우울증과 달리 단기 기억보다 장기 기억이 먼저 심하게 저하된다.'
+        ],
+        answer: 1,
+        explanation: '섬망(Delirium)은 급성으로 갑자기 나타나며 의식 변화와 주의력 저하가 뚜렷하지만 원인을 교정하면 대체로 회복됩니다. 치매는 서서히 진행되며 단기 기억 저하가 먼저 나타납니다.'
+      },
+      {
+        id: 32, subject: 'written', category: '노화와 건강증진',
+        stem: '뇌졸중(Stroke)과 파킨슨병(Parkinson\'s disease)에 관한 설명으로 옳은 것은?',
+        choices: [
+          '좌측 뇌가 손상된 뇌졸중 환자는 좌측 마비와 함께 실어증이 발생한다.',
+          '뇌졸중 환자는 재활치료를 발병 후 6개월이 지난 뒤 시작하는 것이 안전하다.',
+          '파킨슨병은 중뇌의 도파민 분비 장애로 안정 시 떨림, 서동, 경직, 자세 불안정이 나타난다.',
+          '파킨슨병 대상자는 근육 손실을 막기 위해 단백질 식품을 약물과 반드시 동시에 복용한다.',
+          '뇌경색 약물 복용자는 증상이 없으면 임의로 약을 중단해도 된다.'
+        ],
+        answer: 2,
+        explanation: '파킨슨병은 도파민 분비 장애로 안정 시 떨림, 행동 느려짐(서동), 경직, 엉거주춤한 자세 불안정이 특징입니다. 좌측 뇌 손상은 우측 마비와 실어증을 유발하며, 단백질은 파킨슨병 약물과 시간 간격을 두고 섭취합니다.'
+      },
+      {
+        id: 33, subject: 'written', category: '노화와 건강증진',
+        stem: '노인의 올바른 약물복용 원칙으로 옳은 것은?',
+        choices: [
+          '약 복용을 잊어버렸을 때는 다음 복용 시간에 2배 용량을 복용한다.',
+          '삼키기 힘든 장용 코팅제나 서방제는 가루로 분쇄하여 복용한다.',
+          '자몽주스는 고지혈증약·혈압약 등과 상호작용을 일으킬 수 있으므로 물과 함께 복용한다.',
+          '증상이 비슷하면 가족에게 처방된 약을 나누어 먹어도 된다.',
+          '진료 후 이전 처방약이 남아 있으면 먼저 다 먹고 새 처방약을 복용한다.'
+        ],
+        answer: 2,
+        explanation: '약은 물과 함께 복용해야 하며 자몽주스(혈압약·고지혈증약 등)나 시금치(와파린) 등은 상호작용에 주의해야 합니다. 분할선이 없는 장용 코팅제·서방제는 쪼개거나 갈면 안 되며, 2배 복용은 금지입니다.'
+      },
+      {
+        id: 34, subject: 'written', category: '노화와 건강증진',
+        stem: '65세 이상 노인에게 권장되는 예방접종(Vaccination)에 관한 설명으로 옳은 것은?',
+        choices: [
+          '인플루엔자(독감) 백신은 5년마다 1회 접종한다.',
+          '파상풍-디프테리아(Td) 백신은 매년 1회 추가 접종한다.',
+          '인플루엔자(독감) 백신은 매년 1회 접종하며, 폐렴구균 예방접종도 권장된다.',
+          '대상포진 생백신은 60세 이상에서 매년 1회씩 접종한다.',
+          '노인을 돌보는 요양보호사는 독감 예방접종 대상에서 제외된다.'
+        ],
+        answer: 2,
+        explanation: '65세 이상 노인은 인플루엔자(매년 1회), 파상풍-디프테리아(10년마다 추가), 폐렴구균(65세 이상), 대상포진 예방접종이 권장됩니다.'
+      },
+      {
+        id: 35, subject: 'written', category: '노화와 건강증진',
+        stem: '폭염으로 인한 온열질환(Heat-related illness) 중 체온이 40℃를 넘고 땀이 나지 않아 피부가 건조하고 뜨거우며 의식장애가 나타나는 질환과 응급조치로 옳은 것은?',
+        choices: [
+          '열경련 — 의식이 없어도 0.1% 식염수를 즉시 먹인다.',
+          '열사병 — 즉시 119에 신고하고 서늘한 곳으로 옮겨 옷을 물로 적셔 바람을 불어주며, 의식이 없으면 음료를 주지 않는다.',
+          '열탈진 — 따뜻한 담요를 덮어 체온을 높여준다.',
+          '열발진 — 뜨거운 물로 샤워하여 땀구멍을 열어준다.',
+          '저체온증 — 얼음물로 몸을 닦아준다.'
+        ],
+        answer: 1,
+        explanation: '40℃ 이상의 고체온, 땀이 나지 않는 건조·뜨거운 피부, 중추신경 기능장애는 생명이 위급한 열사병입니다. 즉시 119 신고 후 체온을 낮추고 의식이 없을 때는 음료를 절대 먹이지 않습니다.'
+      },
+
+      // ==================== 실기시험 (36 ~ 80) ====================
+      {
+        id: 36, subject: 'practical', category: '의사소통과 정서지원',
+        stem: '약속시간에 자주 늦는 동료 요양보호사에게 "나-전달법(I-Message)"을 활용하여 올바르게 표현한 것은?',
+        choices: [
+          '"선생님은 왜 매번 시간 약속을 안 지키세요? 정말 무책임하시네요."',
+          '"다른 선생님들은 다 일찍 오는데 선생님만 늦으시잖아요."',
+          '"약속시간이 지켜지지 않으면 함께 일하는 데 지장이 있고 기다리는 동안 걱정이 돼요. 앞으로는 시간을 지켜주셨으면 좋겠어요."',
+          '"다음에도 늦으시면 시설장님께 바로 보고할 겁니다."',
+          '"원래 시간 관념이 없으신 분인 줄 알았어요."'
+        ],
+        answer: 2,
+        explanation: '나-전달법은 상대방을 비난하지 않고 ① 행동/상황, ② 나에게 미친 영향, ③ 내가 느낀 감정, ④ 구체적 바람 순으로 진솔하게 전달하는 화법입니다.'
+      },
+      {
+        id: 37, subject: 'practical', category: '의사소통과 정서지원',
+        stem: '노인성 난청(Senile hearing loss)이 있는 대상자와 의사소통하는 방법으로 옳은 것은?',
+        choices: [
+          '대상자의 뒤쪽에서 큰 소리로 고음을 내어 말한다.',
+          '입을 작게 벌리고 빠른 속도로 이야기한다.',
+          '밝은 방에서 정면으로 눈을 맞추고 입 모양을 볼 수 있게 천천히 또박또박 말한다.',
+          '보청기 조절 시 입력은 낮게, 출력은 최대한 크게 맞춘다.',
+          '어깨를 두드리거나 몸짓을 사용하는 것은 삼간다.'
+        ],
+        answer: 2,
+        explanation: '노인성 난청 대상자에게는 밝은 곳에서 정면으로 눈을 맞추고, 어깨를 다독여 신호를 준 뒤 입 모양을 볼 수 있게 천천히 차분하게 말합니다. 보청기는 입력은 크게, 출력은 낮게 조절합니다.'
+      },
+      {
+        id: 38, subject: 'practical', category: '의사소통과 정서지원',
+        stem: '시각장애(Visual impairment)가 있는 대상자와 의사소통 및 보행을 돕는 방법으로 옳은 것은?',
+        choices: [
+          '"여기", "저쪽" 같은 지시대명사를 자주 사용하여 간단히 설명한다.',
+          '신체 접촉을 먼저 한 뒤에 이름을 부르며 말을 건넨다.',
+          '사물의 위치를 대상자 중심으로 시계방향(예: 12시 방향)으로 설명하고, 보행 시 요양보호사가 반보 앞에서 안내한다.',
+          '대상자의 뒤에서 등을 밀며 보행을 안내한다.',
+          '대필한 내용은 대상자에게 다시 읽어주지 않아도 된다.'
+        ],
+        answer: 2,
+        explanation: '시각장애 대상자에게는 신체 접촉 전에 먼저 말을 건네고, 지시대명사 대신 시계방향과 대상자 기준 왼쪽/오른쪽으로 설명합니다. 보행 시 요양보호사가 반보 앞으로 나와 팔을 잡게 합니다.'
+      },
+      {
+        id: 39, subject: 'practical', category: '요양보호 기록과 업무보고',
+        stem: '요양보호 기록의 원칙에 맞게 가장 객관적이고 구체적으로 작성된 기록은?',
+        choices: [
+          '"오늘 어르신이 기분이 많이 안 좋아 보이셔서 밥을 거의 안 드셨다."',
+          '"오래전에 넘어지셔서 다리가 심하게 부어 있는 것 같다."',
+          '"5월 1일 12시 점심식사 시 밥 1/2공기와 국 1/3그릇을 섭취하고, 식후 30분경 37.8℃의 미열이 관찰되어 관리책임자에게 보고함."',
+          '"아들이 자주 안 와서 우울증이 심해진 것으로 판단됨."',
+          '"기록을 잘못 적어서 수정액으로 지우고 다시 작성함."'
+        ],
+        answer: 2,
+        explanation: '요양보호 기록은 주관적 추측을 배제하고 육하원칙에 따라 객관적 사실과 구체적 수치로 작성합니다. 정정 시 지우거나 덧칠하지 않고 밑줄을 긋고 빨간 펜으로 정정 후 서명합니다.'
+      },
+      {
+        id: 40, subject: 'practical', category: '요양보호 기록과 업무보고',
+        stem: '대상자가 화장실에서 넘어져 머리를 부딪히는 응급사고가 발생했을 때의 업무보고 형식으로 가장 적절한 것은?',
+        choices: [
+          '정확한 기록을 위해 서면보고서 작성 후 다음 날 제출한다.',
+          '상황이 급하므로 먼저 구두보고로 결론부터 신속히 알리고, 추후 서면보고(사고보고서)로 보완한다.',
+          '월례회의 때 다른 요양보호사들과 함께 논의한다.',
+          '요양보호사가 먼저 응급 원인을 진단한 뒤 가족에게만 알린다.',
+          '가벼운 타박상으로 판단되면 보고하지 않는다.'
+        ],
+        answer: 1,
+        explanation: '상황이 급한 경우에는 반드시 구두보고(결론→경과→원인 순)를 먼저 신속하게 하고, 이후 정확한 기록 보존을 위해 서면보고로 보완합니다.'
+      },
+      {
+        id: 41, subject: 'practical', category: '신체활동 지원 - 식사',
+        stem: '좌측 편마비(Hemiplegia)가 있는 대상자가 침대에 누운 자세로 식사할 때 올바른 자세와 식사 돕기 방법은?',
+        choices: [
+          '마비된 좌측을 아래로 하여 옆으로 눕히고 우측에서 돕는다.',
+          '건강한 우측을 아래로 하여 옆으로 눕히고 마비된 좌측을 베개로 지지한 뒤 건강한 쪽에서 돕는다.',
+          '침대 머리를 수평(0도)으로 유지하고 턱을 위로 들게 한다.',
+          '숟가락을 위쪽에서 아래로 내려다보며 입에 넣어준다.',
+          '식사 후 소화를 위해 즉시 반듯이 눕힌다.'
+        ],
+        answer: 1,
+        explanation: '편마비 대상자는 건강한 쪽을 아래로 하여 안정감을 주고 마비된 쪽을 베개로 지지하며, 건강한 쪽에서 식사를 돕습니다. 침대 머리는 30~60도 올리고 식후 30분간 앉아 있게 합니다.'
+      },
+      {
+        id: 42, subject: 'practical', category: '신체활동 지원 - 식사',
+        stem: '경관영양(Enteral nutrition)을 돕는 방법으로 옳은 것은?',
+        choices: [
+          '영양액은 차갑게 냉장고에서 꺼낸 직후 바로 주입한다.',
+          '영양액 주입 속도를 높이기 위해 1분에 100mL 이상 빠르게 주입한다.',
+          '주입 중 대상자가 구토하거나 청색증(Cyanosis)이 나타나면 비위관을 잠그고 즉시 관리책임자·간호사에게 알린다.',
+          '비위관이 빠졌을 때는 요양보호사가 즉시 다시 밀어 넣는다.',
+          '거동이 어려운 대상자는 왼쪽으로 눕혀 영양액을 주입한다.'
+        ],
+        answer: 2,
+        explanation: '경관영양액은 체온 정도로 데워 1분에 50mL 이하로 주입하며, 위의 모양상 오른쪽으로 눕히거나 침상을 30~45도 올립니다. 구토·청색증 시 즉시 잠그고 보고하며, 빠진 비위관을 임의로 삽입하지 않습니다.'
+      },
+      {
+        id: 43, subject: 'practical', category: '신체활동 지원 - 투약',
+        stem: '대상자에게 안약(Eye drop)과 안연고를 투여하는 방법으로 옳은 것은?',
+        choices: [
+          '멸균 솜으로 눈의 바깥쪽에서 안쪽으로 닦아낸다.',
+          '안약은 각막(검은 눈동자) 중앙에 직접 떨어뜨린다.',
+          '아랫눈꺼풀(하안검)을 아래로 당겨 결막낭 중앙이나 외측에 점적하고, 비루관(Nasolacrimal duct)을 잠시 눌러준다.',
+          '안연고는 처음 나오는 부분부터 아끼지 말고 눈 안쪽에 바로 짜 넣는다.',
+          '안약과 안연고를 함께 투여할 때는 안연고를 먼저 바른 뒤 안약을 넣는다.'
+        ],
+        answer: 2,
+        explanation: '눈은 안쪽에서 바깥쪽으로 닦고, 안약은 하부결막낭에 1~2cm 높이에서 점적 후 비루관을 잠시 눌러 코로 흘러내리는 것을 막습니다. 안연고는 처음 나오는 부분을 거즈로 닦아 버린 후 안쪽에서 바깥쪽으로 짜 넣습니다.'
+      },
+      {
+        id: 44, subject: 'practical', category: '신체활동 지원 - 투약',
+        stem: '대상자에게 귀약(Ear drops)을 투여하는 방법으로 옳은 것은?',
+        choices: [
+          '치료할 귀를 아래쪽으로 향하게 눕힌다.',
+          '약병을 냉장고에 차갑게 보관했다가 바로 점적한다.',
+          '귓바퀴를 후상방(뒤쪽 위)으로 잡아당겨 외이도 측면을 따라 점적하고 약 5분간 누워 있게 한다.',
+          '점적 후 즉시 큰 솜으로 귀를 꽉 막아 하루 종일 둔다.',
+          '귀 안쪽 깊숙한 귀지는 요양보호사가 면봉으로 모두 파낸다.'
+        ],
+        answer: 2,
+        explanation: '귀약은 치료할 귀를 위로 향하게 눕히고, 약병을 손이나 온수로 따뜻하게 한 뒤 귓바퀴를 후상방으로 잡아당겨 측면을 따라 점적합니다. 약 5분간 누워 있게 하고 작은 솜을 15~20분 느슨하게 끼웠다 제거합니다.'
+      },
+      {
+        id: 45, subject: 'practical', category: '신체활동 지원 - 투약',
+        stem: '경구약(알약·물약) 투약 돕기 및 주사주입 돕기 방법으로 옳은 것은?',
+        choices: [
+          '물약 병뚜껑을 열 때는 뚜껑 안쪽이 바닥을 향하도록 내려놓는다.',
+          '계량컵에 잘못 따른 물약은 아깝지 않게 다시 약병에 부어 넣는다.',
+          '수액 병은 대상자의 심장보다 낮게 유지한다.',
+          '주사 부위가 붓거나 붉어지면 조절기를 잠근 후 즉시 간호사나 시설장에게 보고한다.',
+          '간호사가 주사 바늘을 제거한 후에는 피가 잘 멈추도록 알코올 솜으로 세게 문지른다.'
+        ],
+        answer: 3,
+        explanation: '물약 뚜껑은 안쪽이 위로 향하게 놓고, 잘못 따른 약은 버립니다. 수액 병은 심장보다 높게 유지하며, 바늘 제거 후에는 1~2분간 지그시 누르고 비비지 않습니다. 주사 부위 이상 시 조절기를 잠그고 보고합니다.'
+      },
+      {
+        id: 46, subject: 'practical', category: '신체활동 지원 - 배설',
+        stem: '화장실까지 걷기 어려운 편마비 대상자의 이동변기(Commode chair) 사용을 돕는 방법으로 옳은 것은?',
+        choices: [
+          '이동변기는 대상자의 마비된 쪽에 침대와 직각으로 놓는다.',
+          '침대 높이보다 이동변기를 높게 맞추어 설치한다.',
+          '이동변기를 건강한 쪽에 빈틈없이 또는 30~45도 비스듬히 붙이고 밑에 미끄럼방지매트를 깐다.',
+          '배설 중에는 관찰을 위해 하반신을 덮지 않고 그대로 둔다.',
+          '이동변기 내 배설물은 하루에 한 번 저녁에 모아서 비운다.'
+        ],
+        answer: 2,
+        explanation: '이동변기는 침대 높이와 같게 맞추고, 편마비 시 건강한 쪽에 빈틈없이 또는 30~45도 비스듬히 붙이며 미끄럼방지매트를 깝니다. 배설 중 무릎덮개로 가려주고 배설물은 즉시 처리합니다.'
+      },
+      {
+        id: 47, subject: 'practical', category: '신체활동 지원 - 배설',
+        stem: '유치도뇨관(Foley catheter)을 삽입하고 있는 대상자의 소변주머니 관리 방법으로 옳은 것은?',
+        choices: [
+          '소변이 잘 나오도록 소변주머니를 방광보다 높게 들어 올린다.',
+          '연결관이 꺾이거나 눌리지 않았는지 확인하고 소변주머니는 항상 방광(아랫배)보다 낮게 둔다.',
+          '소변량이 줄어들면 요양보호사가 직접 유치도뇨관을 교체하거나 방광 세척을 한다.',
+          '감염 예방을 위해 수분 섭취를 최대한 제한한다.',
+          '유치도뇨관 삽입 대상자는 침상 밖 보행을 절대 금지한다.'
+        ],
+        answer: 1,
+        explanation: '소변주머니는 역류와 감염을 막기 위해 항상 방광보다 낮게 유지해야 합니다. 금기 사항이 없으면 수분 섭취를 권장하고 보행도 가능하며, 도뇨관 교체·방광세척은 의료행위이므로 하지 않습니다.'
+      },
+      {
+        id: 48, subject: 'practical', category: '신체활동 지원 - 배설',
+        stem: '침상에서 기저귀(Diaper)를 교환할 때 올바른 방법은?',
+        choices: [
+          '대상자가 몇 번 실금하면 편리함을 위해 즉시 기저귀를 채운다.',
+          '더러워진 기저귀는 배설물이 바깥으로 보이도록 말아 뺀다.',
+          '회음부를 뒤에서 앞으로 닦아낸 뒤 물기가 마르기 전에 새 기저귀를 채운다.',
+          '면덮개를 이불 위에 덮어 사생활을 보호하고, 회음부를 앞에서 뒤로 닦은 뒤 물기를 완전히 말린다.',
+          '기저귀 교환 후 침상 주름은 그대로 둔다.'
+        ],
+        answer: 3,
+        explanation: '기저귀 교환 시 면덮개로 불필요한 노출을 막고, 더러운 기저귀는 안으로 말아 뺍니다. 회음부는 앞에서 뒤로 닦고 마른 수건으로 물기를 완전히 제거한 뒤 욕창 예방을 위해 주름을 폅니다.'
+      },
+      {
+        id: 49, subject: 'practical', category: '신체활동 지원 - 개인위생',
+        stem: '대상자의 의치(Dentures) 손질 및 보관 방법으로 옳은 것은?',
+        choices: [
+          '의치는 살균을 위해 뜨거운 물에 삶거나 표백제에 담가 둔다.',
+          '잇몸 압박을 줄이기 위해 밤에는 의치를 빼어 의치세정제나 찬물이 담긴 용기에 보관한다.',
+          '의치를 뺄 때는 아랫니를 먼저 뺀 후 윗니를 뺀다.',
+          '의치를 씻을 때 떨어뜨려도 괜찮도록 세면대에 아무것도 깔지 않는다.',
+          '의치는 하루 24시간 내내 착용하고 있어야 변형을 막을 수 있다.'
+        ],
+        answer: 1,
+        explanation: '의치는 뜨거운 물이나 표백제에 변형되므로 찬물·미온수로 닦고, 밤에는 빼서 의치세정제나 찬물에 담가 보관합니다. 뺄 때는 위쪽 의치를 먼저 빼고 세면대에 물수건을 깔아 파손을 예방합니다.'
+      },
+      {
+        id: 50, subject: 'practical', category: '신체활동 지원 - 개인위생',
+        stem: '침상 목욕(Bed bath)을 도울 때 몸을 닦는 순서와 방향으로 옳은 것은?',
+        choices: [
+          '발·다리 → 복부 → 흉부 → 팔 → 얼굴 순으로 닦는다.',
+          '팔과 다리는 중심부에서 말초 부위(겨드랑이→손끝)로 닦는다.',
+          '얼굴 → 목 → 손·팔 → 가슴·배 → 발·다리 → 등·둔부 → 음부 순으로 닦으며, 말초에서 중심으로 닦는다.',
+          '복부는 배꼽을 중심으로 반시계방향으로 닦는다.',
+          '눈은 비누를 묻혀 바깥쪽에서 안쪽으로 닦는다.'
+        ],
+        answer: 2,
+        explanation: '침상 목욕은 얼굴→목→상지→흉·복부→하지→등·둔부→음부 순으로, 정맥 혈액순환을 돕기 위해 말초에서 중심(손끝→겨드랑이, 발끝→허벅지)으로 닦습니다. 복부는 시계방향으로 닦습니다.'
+      },
+      {
+        id: 51, subject: 'practical', category: '신체활동 지원 - 개인위생',
+        stem: '우측 편마비 대상자가 앞이 벌어진 단추 있는 상의를 갈아입을 때의 순서로 옳은 것은?',
+        choices: [
+          '벗을 때: 우측 → 좌측 / 입을 때: 좌측 → 우측',
+          '벗을 때: 좌측(건강한 쪽) → 우측(마비된 쪽) / 입을 때: 우측(마비된 쪽) → 좌측(건강한 쪽)',
+          '벗을 때: 양쪽 동시 / 입을 때: 좌측 → 우측',
+          '벗을 때: 우측 → 좌측 / 입을 때: 우측 → 좌측',
+          '벗을 때: 좌측 → 우측 / 입을 때: 좌측 → 우측'
+        ],
+        answer: 1,
+        explanation: '편마비 대상자 옷 갈아입기의 대원칙은 "벗을 때는 건강한 쪽부터(건벗), 입을 때는 마비된 쪽부터(마입)"입니다. 우측 편마비이므로 좌측부터 벗고 우측부터 입힙니다.'
+      },
+      {
+        id: 52, subject: 'practical', category: '신체활동 지원 - 개인위생',
+        stem: '손발 청결 돕기 및 침상에서 머리 감기기(Bed shampooing) 방법으로 옳은 것은?',
+        choices: [
+          '손톱은 일자로, 발톱은 둥글게 자른다.',
+          '손톱은 둥글게, 발톱은 일자로 자르고 로션을 바르며 마사지한다.',
+          '침대에서 머리를 감길 때는 실내온도를 15~18℃로 시원하게 유지한다.',
+          '두피는 손톱 끝으로 강하게 긁어 각질을 제거한다.',
+          '젖은 머리는 마른 수건으로 힘껏 비벼 물기를 제거한다.'
+        ],
+        answer: 1,
+        explanation: '손톱은 둥글게, 발톱은 일자로 자릅니다. 머리 감기 시 실내온도는 22~26℃, 물 온도는 약 35℃가 적절하며 손가락 끝(지문 부위)으로 마사지하고 수건으로 감싸 두드리듯 물기를 제거합니다.'
+      },
+      {
+        id: 53, subject: 'practical', category: '신체활동 지원 - 체위변경과 이동',
+        stem: '호흡곤란이 있거나 식사·경관영양을 할 때 침상 머리를 45° 정도 올리고 등 뒤에 베개를 받쳐주는 체위는?',
+        choices: ['바로 누운 자세(앙와위, Supine position)', '반 앉은 자세(반좌위, Semi-fowler\'s position)', '엎드린 자세(복위, Prone position)', '옆으로 누운 자세(측위, Lateral position)', '무릎 굽힌 자세'],
+        answer: 1,
+        explanation: '반 앉은 자세(반좌위, Semi-fowler\'s position)는 숨이 차거나 얼굴 씻기, 식사, 위관영양 시 침상 머리를 45° 정도 올린 자세입니다.'
+      },
+      {
+        id: 54, subject: 'practical', category: '신체활동 지원 - 체위변경과 이동',
+        stem: '휠체어(Wheelchair)를 이용하여 이동할 때 상황별 조작 방법으로 옳은 것은?',
+        choices: [
+          '엘리베이터를 탈 때는 앞으로 들어가서 뒤로 나온다.',
+          '내리막길을 갈 때는 앞을 보고 빠르게 밀고 내려간다.',
+          '도로 턱이나 문턱을 오를 때는 휠체어를 뒤로 기울여 앞바퀴를 들어 올린 후 오른다.',
+          '울퉁불퉁한 길을 갈 때는 앞바퀴를 바닥에 꾹 눌러 밀고 간다.',
+          '내리막길을 갈 때는 대상자를 눕힌 상태에서 앞으로 내려간다.'
+        ],
+        answer: 2,
+        explanation: '엘리베이터는 뒤로 들어가 앞으로 나오고, 내리막길은 뒷걸음질로 내려가며(경사가 크면 지그재그), 문턱을 오르거나 울퉁불퉁한 길을 갈 때는 앞바퀴를 들어 올려 이동합니다.'
+      },
+      {
+        id: 55, subject: 'practical', category: '신체활동 지원 - 체위변경과 이동',
+        stem: '좌측 편마비 대상자가 지팡이(Cane)를 이용하여 평지를 걷거나 계단을 오를 때의 순서로 옳은 것은?',
+        choices: [
+          '평지 보행: 지팡이 → 건강한 다리(우측) → 마비된 다리(좌측)',
+          '평지 보행: 지팡이 → 마비된 다리(좌측) → 건강한 다리(우측)',
+          '계단 올라갈 때: 지팡이 → 마비된 다리(좌측) → 건강한 다리(우측)',
+          '계단 내려갈 때: 지팡이 → 건강한 다리(우측) → 마비된 다리(좌측)',
+          '지팡이는 마비된 좌측 손으로 잡는다.'
+        ],
+        answer: 1,
+        explanation: '지팡이는 건강한 손으로 잡습니다. 평지 보행과 계단 내려갈 때는 [지팡이 → 마비된 다리 → 건강한 다리], 계단 올라갈 때는 [지팡이 → 건강한 다리 → 마비된 다리] 순서입니다.'
+      },
+      {
+        id: 56, subject: 'practical', category: '신체활동 지원 - 복지용구',
+        stem: '2026년 1월 고시 기준 노인장기요양보험 복지용구(Assistive device) 중 "대여 품목"에만 해당하는 것으로 옳게 짝지어진 것은?',
+        choices: [
+          '이동변기, 목욕의자, 지팡이',
+          '수동휠체어, 전동침대, 이동욕조',
+          '안전손잡이, 요실금팬티, 욕창예방방석',
+          '성인용보행기, 간이변기, 자세변환용구',
+          '미끄럼방지매트, 기저귀센서, 고관절보호대'
+        ],
+        answer: 1,
+        explanation: '복지용구 대여품목(6종)은 수동휠체어, 전동침대, 수동침대, 이동욕조, 목욕리프트, 배회감지기입니다. (욕창예방매트리스, 경사로, 이승보조기기, 대화형 정서지원기기는 구입 또는 대여품목)'
+      },
+      {
+        id: 57, subject: 'practical', category: '신체활동 지원 - 복지용구',
+        stem: '성인용 보행기(Walker/Silver car/Rollator) 중 4개의 지지대 구조로 바퀴가 없거나 앞바퀴만 고정형이어서 안정성이 가장 높고 하지 근력이 부족한 대상자에게 적합한 것은?',
+        choices: ['보조보행기(Walker)', '보행보조차(실버카, Silver car)', '보행차(롤레이터, Rollator)', '한발 지팡이', '수동휠체어'],
+        answer: 0,
+        explanation: '보조보행기(Walker)는 바퀴가 없거나 앞 2개 고정형으로 안정성이 매우 높습니다. 보행보조차(실버카)는 균형감각이 있는 대상자에게 적합합니다.'
+      },
+      {
+        id: 58, subject: 'practical', category: '가사 및 일상생활 지원',
+        stem: '식중독(Food poisoning) 예방을 위한 식품 조리 및 위생관리 수칙으로 옳은 것은?',
+        choices: [
+          '냉장고는 10℃ 이하, 냉동고는 -5℃ 이하로 유지한다.',
+          '도마가 한 개만 있을 때는 닭고기류 → 생선류 → 육류 → 채소·과일류 순으로 사용한다.',
+          '육류·달걀은 중심온도 75℃에서 1분 이상, 조개류 등 어패류는 85℃에서 1분 이상 익힌다.',
+          '냉동식품은 상온이나 따뜻한 물에 담가 빠르게 해동한다.',
+          '조리한 음식은 실온에 반나절 정도 식힌 뒤 냉장고에 넣는다.'
+        ],
+        answer: 2,
+        explanation: '냉장고는 5℃ 이하, 냉동고는 -18℃ 이하 유지, 도마는 채소·과일→육류→생선→닭고기 순으로 사용합니다. 해동은 냉장실·찬물·전자레인지를 이용하며 조리 음식은 실온에 2시간 이상 방치하지 않습니다.'
+      },
+      {
+        id: 59, subject: 'practical', category: '가사 및 일상생활 지원',
+        stem: '식품별 보관 방법 및 주방 위생관리로 옳은 것은?',
+        choices: [
+          '달걀은 깨끗이 물로 씻은 뒤 냉장 보관한다.',
+          '바나나, 파인애플 등 열대과일과 감자, 고구마는 냉장실 안쪽에 보관한다.',
+          '한 번 녹인 고기나 생선은 남으면 즉시 다시 냉동 보관한다.',
+          '수세미는 스펀지형보다 그물형이 위생적이며, 고무장갑은 조리용과 청소용을 구분해 사용한다.',
+          '부패·변질된 음식은 대상자에게 알리지 않고 요양보호사가 바로 버린다.'
+        ],
+        answer: 3,
+        explanation: '달걀은 씻지 않고 보관, 열대과일·감자·고구마는 실온 보관, 해동한 식품은 재냉동 금지, 부패 음식 폐기 시 반드시 대상자·가족에게 설명 후 폐기해야 합니다.'
+      },
+      {
+        id: 60, subject: 'practical', category: '가사 및 일상생활 지원',
+        stem: '의복 세탁(Laundry) 및 얼룩 제거, 건조 방법으로 옳은 것은?',
+        choices: [
+          '혈액이나 체액이 묻은 의복은 뜨거운 물로 먼저 닦고 찬물로 헹군다.',
+          '흰색 면직물은 변색을 막기 위해 반드시 그늘에서 말린다.',
+          '합성섬유나 색상·무늬가 있는 의류는 그늘에서 말리고, 니트류는 채반 등에 뉘어서 말린다.',
+          '방충제는 여러 종류를 함께 섞어 서랍장 아래쪽 구석에 넣어 둔다.',
+          '속옷을 삶을 때는 뚜껑을 열어두어야 옷감이 상하지 않는다.'
+        ],
+        answer: 2,
+        explanation: '혈액·체액은 찬물로 닦고 더운물로 헹구며, 흰색 면직물은 햇볕 건조, 삶기는 뚜껑을 덮고 합니다. 방충제는 한 종류만 보관용기 위쪽 구석에 넣습니다.'
+      },
+      {
+        id: 61, subject: 'practical', category: '가사 및 일상생활 지원',
+        stem: '대상자의 외출동행(Accompaniment for outings) 및 일상업무 대행 원칙으로 옳은 것은?',
+        choices: [
+          '외출 시 이동 편의를 위해 요양보호사의 개인 차량을 이용한다.',
+          '일상업무 대행 중 시간이 남으면 요양보호사의 사적인 은행 업무도 함께 처리한다.',
+          '병원 동행 후에는 신분증, 진료비 영수증, 거스름돈을 확인시키고 돌려드린다.',
+          '대상자 아들의 관공서 서류 발급 업무도 함께 대행해 준다.',
+          '도보 이동 시 빨리 도착하기 위해 보폭을 크게 하여 걷는다.'
+        ],
+        answer: 2,
+        explanation: '요양보호사 개인 차량 이용, 사적 업무 병행, 가족을 위한 업무 대행은 모두 금지입니다. 도보 시 보폭을 작게 하고, 병원 동행 후 신분증·영수증·거스름돈을 반드시 확인시켜 돌려드립니다.'
+      },
+      {
+        id: 62, subject: 'practical', category: '가사 및 일상생활 지원',
+        stem: '노인을 위한 안전하고 쾌적한 주거환경 관리 방법으로 옳은 것은?',
+        choices: [
+          '환기는 하루 1회 5분 정도만 하며, 바람이 대상자에게 직접 닿게 한다.',
+          '실내 적정 습도는 40~60%로 유지하고, 현관 문고리는 열고 닫기 쉬운 막대형으로 설치한다.',
+          '배설물을 치울 때는 눈부심을 막기 위해 간접 조명만 켠다.',
+          '화장실 청소 시 여러 종류의 소독제를 섞어 사용하면 살균력이 높아진다.',
+          '겨울철에는 부분 난방만 하고 화장실 난방은 하지 않는다.'
+        ],
+        answer: 1,
+        explanation: '환기는 하루 2~3시간 간격으로 3번(10~30분), 바람이 직접 닿지 않게 합니다. 배설물 처리 시 직접 조명을 켜고, 소독제는 혼합 금지, 전체 난방이 바람직합니다.'
+      },
+      {
+        id: 63, subject: 'practical', category: '치매 요양보호',
+        stem: '치매 대상자의 식사 돕기 방법으로 옳은 것은?',
+        choices: [
+          '식욕을 돋우기 위해 투명한 유리 그릇과 접시를 사용한다.',
+          '식탁 위에 소금, 간장 등 양념을 다양하게 놓아두어 스스로 간을 맞추게 한다.',
+          '물처럼 묽은 액체에 사레가 자주 걸리면 점도증진제를 넣어 걸쭉하게 제공한다.',
+          '여러 가지 반찬을 한꺼번에 모두 차려놓고 빨리 먹도록 재촉한다.',
+          '의치가 느슨하더라도 식사 시에는 반드시 끼고 먹게 한다.'
+        ],
+        answer: 2,
+        explanation: '치매 대상자는 색깔 있는 플라스틱 사발을 사용하고, 양념은 식탁에 두지 않으며, 한 가지 음식씩 내어놓습니다. 느슨한 의치는 기도 폐쇄 위험이 있으므로 빼고, 묽은 액체에 사레가 걸리면 걸쭉하게 제공합니다.'
+      },
+      {
+        id: 64, subject: 'practical', category: '치매 요양보호',
+        stem: '치매 대상자가 방금 점심을 먹었는데도 "왜 밥을 안 주냐"며 계속 식사를 요구할 때 가장 적절한 대처는?',
+        choices: [
+          '"방금 드셨잖아요! 왜 자꾸 거짓말을 하세요?"라고 사실대로 지적한다.',
+          '배가 고프실 수 있으니 같은 양의 점심을 한 번 더 차려드린다.',
+          '"배가 고프시군요. 지금 준비하고 있으니 조금만 기다리세요."라며 안심시키고 관심을 전환한다.',
+          '무시하고 대답하지 않은 채 다른 일을 한다.',
+          '방문을 잠그고 저녁 식사 시간까지 기다리게 한다.'
+        ],
+        answer: 2,
+        explanation: '치매 대상자의 말을 부정하거나 대립하지 말고 감정을 인정한 뒤 "준비 중이니 잠시 기다리세요"라고 안심시키거나, 칼로리가 적은 간식·활동으로 관심을 전환합니다.'
+      },
+      {
+        id: 65, subject: 'practical', category: '치매 요양보호',
+        stem: '치매 대상자가 서랍 속 옷을 꺼내어 헝클어 놓았다가 다시 개는 반복 행동을 할 때의 대처 방법으로 옳은 것은?',
+        choices: [
+          '위험하지 않더라도 즉시 손을 잡아 행동을 중단시킨다.',
+          '왜 같은 행동을 반복하는지 논리적으로 따져 묻는다.',
+          '해가 되지 않으면 무리하게 중단시키지 않고, 콩 고르기·빨래 개기 등 단순한 일거리로 관심을 돌린다.',
+          '서랍장을 자물쇠로 모두 잠가버린다.',
+          '야단을 쳐서 다시는 하지 못하도록 교육한다.'
+        ],
+        answer: 2,
+        explanation: '반복적 행동이 해가 되지 않으면 억지로 고치려 하지 말고 다독이며 안심시키거나, 좋아하는 노래·단순한 일거리(빨래 개기, 나물 다듬기 등)로 관심을 돌립니다.'
+      },
+      {
+        id: 66, subject: 'practical', category: '치매 요양보호',
+        stem: '치매 대상자가 해 질 무렵만 되면 불안해하며 옷을 벗거나 방을 서성이는 석양증후군(Sundowning syndrome)을 보일 때의 대처 방법으로 옳은 것은?',
+        choices: [
+          '해 질 녘에 방 안의 조명을 모두 꺼서 빨리 잠들게 한다.',
+          '낙상 예방을 위해 침대에 신체 억제대를 적용한다.',
+          '낮 시간에 활동을 늘리고, 해 질 녘에는 요양보호사가 함께 있으면서 좋아하는 소일거리나 따뜻한 음료·음악을 제공한다.',
+          '약물치료를 최우선으로 하여 수면제를 증량한다.',
+          '낮잠을 충분히 자게 하여 저녁에 피로하지 않도록 한다.'
+        ],
+        answer: 2,
+        explanation: '석양증후군은 낮에 조명을 환하게 하고 활동하게 하며, 해 질 녘에는 함께 있어주고 좋아하는 소일거리·산책·따뜻한 음료 등으로 마음을 안정시킵니다. 신체적 제한은 증상을 악화시킵니다.'
+      },
+      {
+        id: 67, subject: 'practical', category: '치매 요양보호',
+        stem: '치매 대상자가 집 안을 초조하게 이리저리 돌아다니며 배회(Wandering) 증상을 보일 때의 대처 방법으로 옳은 것은?',
+        choices: [
+          '집 안을 어둡게 하고 텔레비전 소리를 크게 틀어놓는다.',
+          '배고픔이나 화장실 욕구 등 신체적 욕구를 우선 해결하고, 집 안에 안전한 배회코스를 만들어 준다.',
+          '배회할 때마다 무조건 의자에 앉혀 움직이지 못하게 한다.',
+          '침대 옆에 옷가지를 많이 걸어두어 친근감을 준다.',
+          '지문 사전등록은 실종된 후에 경찰서에 신청한다.'
+        ],
+        answer: 1,
+        explanation: '배회 시 신체적 욕구(배고픔, 배설 등)를 우선 확인하고, 안전한 배회코스 마련, 현관문 벨 설치, 배회인식표·지문 사전등록을 활용합니다. 소음이나 어두움, 걸려 있는 옷가지는 착각·환각을 유발할 수 있습니다.'
+      },
+      {
+        id: 68, subject: 'practical', category: '치매 요양보호',
+        stem: '치매 대상자가 "옆 방 할머니가 내 지갑을 훔쳐갔다"며 도둑망상을 보일 때 가장 적절한 대처는?',
+        choices: [
+          '"옆 방 할머니는 걷지도 못하시는데 어떻게 훔쳐가요?"라며 설득한다.',
+          '요양보호사가 미리 찾아두었다가 대상자에게 불쑥 건네준다.',
+          '의심을 부정하거나 다투지 말고 "지갑이 안 보여서 속상하시겠어요. 함께 찾아보아요."라며 대상자가 직접 발견하도록 돕는다.',
+          '다른 어르신들에게 지갑을 훔쳐가지 말라고 공개적으로 경고한다.',
+          '치매 때문에 잊어버린 것이라고 반복해서 설명한다.'
+        ],
+        answer: 2,
+        explanation: '도둑망상 시 부정·설득하지 말고 감정을 수용한 뒤 함께 찾아보며 대상자 자신이 물건을 발견하도록 유도해야 요양보호사를 도둑으로 오인하는 것을 막을 수 있습니다.'
+      },
+      {
+        id: 69, subject: 'practical', category: '치매 요양보호',
+        stem: '치매 대상자가 갑자기 화를 내며 물건을 던지는 파괴적 행동(Destructive behavior)을 보일 때의 대처 방법으로 옳은 것은?',
+        choices: [
+          '진정된 후에 왜 그런 행동을 했는지 자세히 물어보고 반성하게 한다.',
+          '하던 활동을 계속 진행하며 큰 소리로 제지한다.',
+          '자극을 주지 않고 조용한 장소에서 쉬게 하며, 온화하고 안정된 태도로 천천히 움직인다.',
+          '이해하지 못한 말은 다른 복잡한 문장으로 바꾸어 계속 설명한다.',
+          '즉시 전신을 침대에 구속하여 움직이지 못하게 한다.'
+        ],
+        answer: 2,
+        explanation: '파괴적 행동 시 활동을 중지하고 자극을 줄여 조용한 곳에서 쉬게 하며, 온화하게 대하고 진정된 후에는 이상행동을 상기시키지 않습니다.'
+      },
+      {
+        id: 70, subject: 'practical', category: '치매 요양보호',
+        stem: '치매 대상자가 거실에서 갑자기 바지를 벗으려 하는 부적절한 성적 행동을 보일 때 가장 먼저 확인하고 대처해야 할 사항은?',
+        choices: [
+          '사람들 앞에서 큰 소리로 야단을 쳐서 수치심을 느끼게 한다.',
+          '성적 욕구가 과도한 것으로 단정하고 즉시 정신과 약물을 요구한다.',
+          '옷이 불편하거나 대소변을 보고 싶은 욕구가 있는지 확인하고, 당황하지 말고 옷을 입혀주며 관심을 전환한다.',
+          '방문객을 많이 초대하여 주의를 분산시킨다.',
+          '성적 행동이 멈출 때까지 그대로 방치한다.'
+        ],
+        answer: 2,
+        explanation: '치매 대상자의 옷 벗기 등은 옷의 불편감, 가려움, 대소변 욕구 때문인 경우가 많습니다. 원인을 확인하고 당황하지 말고 옷을 입혀준 뒤 좋아하는 활동으로 관심을 전환합니다.'
+      },
+      {
+        id: 71, subject: 'practical', category: '치매 요양보호',
+        stem: '치매 대상자와의 의사소통 기본 원칙으로 옳은 것은?',
+        choices: [
+          '"왜 산책을 안 가시려고 하세요?"처럼 이유를 묻는 개방형 질문을 자주 한다.',
+          '"저것 좀 가져와서 거기에 두세요."처럼 대명사를 활용한다.',
+          '대상자와 1m 이내 가까운 곳에서 정면으로 눈을 맞추고, 한 번에 한 가지씩 간단명료하게 말한다.',
+          '"밥 먹었어?"처럼 친근하게 반말과 유아어를 사용한다.',
+          '대화 중 유행어나 외래어를 섞어 사용하여 인지 자극을 준다.'
+        ],
+        answer: 2,
+        explanation: '치매 대상자와는 1m 이내 정면에서 눈높이를 맞추고, 존칭어·일상어·명사를 사용하며, "네/아니요"로 답할 수 있게 한 번에 한 가지씩 간단히 질문합니다.'
+      },
+      {
+        id: 72, subject: 'practical', category: '치매 요양보호',
+        stem: '인지기능 수준별 인지자극 훈련(Cognitive stimulation training) 적용 방법으로 옳은 것은?',
+        choices: [
+          '중증 인지기능 장애 대상자에게는 복잡한 날짜 계산기와 신문 요약 과제를 매일 시킨다.',
+          '경증 인지기능 장애 대상자는 집에만 있도록 하고 집단 프로그램 참여를 제한한다.',
+          '중증 인지기능 장애 대상자에게는 노래 듣기, 간단한 악기 연주, 선 따라 그리기 등 감각 중심의 단순한 활동을 적용한다.',
+          '대상자의 과거 직업이나 취미와는 무관한 생소한 활동만 제공한다.',
+          '아침잠이 많은 대상자라도 규칙을 위해 이른 아침에 깨워 훈련시킨다.'
+        ],
+        answer: 2,
+        explanation: '중증 인지기능 장애 대상자에게는 음악 듣기, 악기 연주, 따라 그리기 등 감각 중심의 단순한 활동을 컨디션이 좋은 시간에 과거 경험과 연계해 제공합니다.'
+      },
+      {
+        id: 73, subject: 'practical', category: '임종 요양보호',
+        stem: '엘리자베스 퀴블러-로스(Kübler-Ross)의 임종 적응 5단계 중 "우리 손자 대학 입학식까지만 살게 해주세요"와 같이 삶의 연장을 희망하며 조건을 거는 단계는?',
+        choices: ['부정', '분노', '타협', '우울', '수용'],
+        answer: 2,
+        explanation: '임종 적응 5단계는 부정 → 분노 → 타협 → 우울 → 수용입니다. 삶이 얼마간이라도 연장되기를 희망하며 조건을 거는 단계는 타협입니다.'
+      },
+      {
+        id: 74, subject: 'practical', category: '임종 요양보호',
+        stem: '임종이 임박한 대상자의 신체·정신적 변화에 대한 요양보호 방법으로 옳은 것은?',
+        choices: [
+          '청력은 가장 먼저 소실되므로 말을 걸지 않고 조용히 둔다.',
+          '체온이 떨어지므로 전기장판이나 뜨거운 물주머니를 몸에 직접 대어 보온한다.',
+          '음식 섭취를 거부하더라도 영양 공급을 위해 억지로 먹인다.',
+          '청력은 마지막까지 유지되므로 부드럽고 분명한 어조로 이야기하며 손을 잡아주고, 숨 쉬기 편하도록 상체와 머리를 높여준다.',
+          '요양보호사의 종교적 신념에 따라 임종 예식을 주도한다.'
+        ],
+        answer: 3,
+        explanation: '임종기에는 청력이 마지막까지 유지되므로 정상 톤으로 말하고 손을 잡아줍니다. 보온은 담요를 사용(전기기구 금지)하고 억지로 먹이지 않으며, 호흡을 돕기 위해 상체와 머리를 높여줍니다.'
+      },
+      {
+        id: 75, subject: 'practical', category: '임종 요양보호',
+        stem: '사전연명의료의향서 작성 및 호스피스·완화의료에 관한 설명으로 옳은 것은?',
+        choices: [
+          '사전연명의료의향서를 작성한 후에는 내용을 변경하거나 철회할 수 없다.',
+          '연명의료 중단을 명시하면 통증 완화를 위한 의료행위와 물·산소의 단순 공급도 즉시 중단된다.',
+          '대한민국에 거주하는 19세 이상 누구나 등록기관을 통해 작성·등록할 수 있으며, 언제든 변경·철회 가능하다.',
+          '사전연명의료의향서를 작성하면 일반 진료 과정에서도 최선의 치료를 받지 못한다.',
+          '호스피스·완화의료는 암 환자만 이용할 수 있으며 비암성 질환은 제외된다.'
+        ],
+        answer: 2,
+        explanation: '19세 이상 누구나 등록기관에서 사전연명의료의향서를 작성·등록할 수 있고 언제든 변경·철회 가능합니다. 연명의료 중단 시에도 통증 완화, 영양분·물·산소 단순 공급은 중단하지 않습니다.'
+      },
+      {
+        id: 76, subject: 'practical', category: '응급상황 대처 및 감염관리',
+        stem: '떡을 먹던 대상자가 목을 움켜쥐고 숨을 쉬지 못하며 기침조차 할 수 없는 완전 기도폐색(질식) 상태일 때의 응급처치(하임리히법)로 옳은 것은?',
+        choices: [
+          '입안에 손가락을 깊숙이 넣어 떡을 억지로 빼낸다.',
+          '물을 많이 마시게 하여 떡을 식도로 넘긴다.',
+          '대상자 등 뒤에 서서 배꼽과 명치 중간에 주먹 쥔 손을 감싸고 복부 윗부분 후상방으로 힘차게 밀어 올린다.',
+          '대상자를 바로 눕혀 가슴을 가볍게 두드린다.',
+          '의식을 잃어도 계속 세운 상태에서 등을 두드린다.'
+        ],
+        answer: 2,
+        explanation: '의식이 있는 완전 기도폐색 시 등 뒤에 서서 배꼽과 명치 중간을 주먹 쥔 손으로 감싸 후상방으로 힘차게 밀어 올립니다(하임리히법). 의식을 잃으면 바닥에 눕히고 119 신고 및 심폐소생술을 시행합니다.'
+      },
+      {
+        id: 77, subject: 'practical', category: '응급상황 대처 및 감염관리',
+        stem: '대상자가 갑자기 온몸을 떨며 경련(발작)을 일으킬 때의 응급처치로 옳은 것은?',
+        choices: [
+          '혀를 깨물지 않도록 입안에 수건이나 손가락을 억지로 물린다.',
+          '경련을 멈추게 하기 위해 팔다리를 힘껏 붙잡아 억제한다.',
+          '주변의 뾰족한 물건을 치우고 머리 아래 베개를 받친 뒤, 상의를 느슨하게 하고 고개를 옆으로 돌려 질식을 예방한다.',
+          '경련이 진행 중일 때 청심환이나 물을 먹인다.',
+          '경련이 5분 내에 멈추면 119에 신고하지 않고 넘어간다.'
+        ],
+        answer: 2,
+        explanation: '노인의 경련은 위중한 질병 신호이므로 즉시 119에 신고하고, 위험 물건 제거, 머리 보호, 의복 느슨하게 하기, 고개 옆으로 돌리기를 시행합니다. 입에 무언가를 물리거나 몸을 억제하면 절대 안 됩니다.'
+      },
+      {
+        id: 78, subject: 'practical', category: '응급상황 대처 및 감염관리',
+        stem: '화상(Burn) 및 출혈(Bleeding) 발생 시 응급처치 방법으로 옳은 것은?',
+        choices: [
+          '화상 부위에 얼음 조각을 직접 대어 빠르게 식힌다.',
+          '화상 부위에 간장, 된장, 핸드크림 등을 발라 통증을 줄인다.',
+          '화상 부위는 통증이 없어질 때까지 흐르는 찬물에 15분 이상 식히고, 반지·팔찌 등은 미리 벗겨낸다.',
+          '출혈이 심해 첫 번째 거즈가 피에 젖으면 즉시 떼어내고 새 거즈로 갈아준다.',
+          '대량 출혈로 쇼크가 의심될 때는 머리를 높이고 다리를 낮춘다.'
+        ],
+        answer: 2,
+        explanation: '화상 시 흐르는 물에 15분 이상 식히고 장신구를 미리 제거합니다(얼음 직접 접촉·된장/크림 도포 금지). 출혈 시 첫 번째 패드를 떼지 말고 그 위에 두 번째 패드를 덧대어 압박하며, 쇼크 시 다리를 30cm 높입니다.'
+      },
+      {
+        id: 79, subject: 'practical', category: '응급상황 대처 및 감염관리',
+        stem: '심폐소생술(CPR) 시행 시 성인 가슴압박의 올바른 위치, 속도 및 깊이로 옳은 것은?',
+        choices: [
+          '가슴뼈(흉골) 위쪽 절반 / 분당 60~80회 / 깊이 2~3cm',
+          '가슴뼈(흉골) 아래쪽 절반 / 분당 100~120회 / 깊이 약 5cm',
+          '명치 아래 복부 중앙 / 분당 100~120회 / 깊이 약 5cm',
+          '왼쪽 가슴 젖꼭지 위 / 분당 80~100회 / 깊이 약 7cm',
+          '가슴뼈 아래쪽 절반 / 분당 140~160회 / 깊이 약 3cm'
+        ],
+        answer: 1,
+        explanation: '성인 심폐소생술 가슴압박은 가슴뼈(흉골) 아래쪽 절반 부위에 손바닥 뒤꿈치를 대고, 분당 100~120회 속도로 약 5cm 깊이로 강하고 빠르게 압박하며 완전히 이완시킵니다.'
+      },
+      {
+        id: 80, subject: 'practical', category: '응급상황 대처 및 감염관리',
+        stem: '자동심장충격기(AED) 사용 방법 및 감염관리(노로바이러스 장염)에 관한 설명으로 옳은 것은?',
+        choices: [
+          'AED 패드는 왼쪽 빗장뼈 아래와 오른쪽 젖꼭지 아래에 부착한다.',
+          'AED가 심장리듬을 분석하는 동안에도 가슴압박을 멈추지 않고 계속한다.',
+          'AED 심장충격 시행 직후에는 2분간 기다렸다가 가슴압박을 시작한다.',
+          'AED 패드는 오른쪽 빗장뼈 아래와 왼쪽 젖꼭지 아래 중간 겨드랑선에 부착하며, 심장충격 직후 즉시 가슴압박을 다시 시작한다.',
+          '노로바이러스에 감염된 요양보호사는 증상이 가벼우면 마스크를 쓰고 정상 근무한다.'
+        ],
+        answer: 3,
+        explanation: 'AED 패드는 ① 오른쪽 빗장뼈 아래, ② 왼쪽 젖꼭지 아래 중간 겨드랑선에 부착하고, 분석 중에는 손을 떼며, 충격 직후 즉시 가슴압박을 재개합니다. 노로바이러스 감염 시 2~3일간 업무를 중단해야 합니다.'
+      }
+    ];
+
+    /* =========================================================================
+       상태 관리 변수 및 상수
+    ========================================================================= */
+    const STORAGE_KEY_PROGRESS = 'yoyang_cbt_2027_progress_v1';
+    const STORAGE_KEY_HISTORY  = 'yoyang_cbt_2027_history_v1';
+    const CIRCLE_NUMS = ['①', '②', '③', '④', '⑤'];
+
+    let state = {
+      candidateName: '응시자',
+      mode: 'real',       // 'real' | 'practice'
+      scope: 'all',       // 'all' | 'written' | 'practical' | 'retry'
+      questions: [],      // 현재 세션의 문항 배열
+      currentIndex: 0,
+      answers: {},        // { questionId: 0~4 }
+      bookmarks: {},      // { questionId: true }
+      eliminated: {},     // { questionId: { choiceIdx: true } }
+      totalSeconds: 6600, // 110분 = 6600초
+      remainingSeconds: 6600,
+      elapsedSeconds: 0,
+      omrFilter: 'all',   // 'all' | 'unanswered' | 'bookmarked'
+      reviewFilter: 'all',// 'all' | 'wrong' | 'bookmarked'
+      fontSize: 'md',     // 'sm' | 'md' | 'lg'
+      timerId: null,
+      isSubmitted: false
+    };
+
+    /* =========================================================================
+       초기화 및 localStorage 처리
+    ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      checkSavedProgress();
+      renderHistory();
+    });
+
+    function checkSavedProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PROGRESS);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved && saved.questions && saved.questions.length > 0 && !saved.isSubmitted) {
+          const answeredCount = Object.keys(saved.answers || {}).length;
+          const modeLabel = saved.mode === 'real' ? '실전 CBT' : '연습 모드';
+          const scopeLabel = getScopeLabel(saved.scope);
+          document.getElementById('resume-info').textContent =
+            `${saved.candidateName}님 · ${modeLabel} (${scopeLabel}) · ${answeredCount}/${saved.questions.length}문항 표기됨`;
+          document.getElementById('resume-banner').classList.remove('hidden');
+        }
+      } catch (e) {
+        console.error('Saved progress load error:', e);
+      }
+    }
+
+    function saveProgress() {
+      if (state.isSubmitted) return;
+      try {
+        const payload = {
+          candidateName: state.candidateName,
+          mode: state.mode,
+          scope: state.scope,
+          questionIds: state.questions.map(q => q.id),
+          currentIndex: state.currentIndex,
+          answers: state.answers,
+          bookmarks: state.bookmarks,
+          eliminated: state.eliminated,
+          totalSeconds: state.totalSeconds,
+          remainingSeconds: state.remainingSeconds,
+          elapsedSeconds: state.elapsedSeconds,
+          isSubmitted: false
+        };
+        localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(payload));
+      } catch (e) {
+        console.error('Save progress error:', e);
+      }
+    }
+
+    function clearSavedExam() {
+      localStorage.removeItem(STORAGE_KEY_PROGRESS);
+      document.getElementById('resume-banner').classList.add('hidden');
+    }
+
+    function resumeSavedExam() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PROGRESS);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        const qMap = new Map(ALL_QUESTIONS.map(q => [q.id, q]));
+        const restoredQuestions = (saved.questionIds || []).map(id => qMap.get(id)).filter(Boolean);
+        if (restoredQuestions.length === 0) return;
+
+        state.candidateName = saved.candidateName || '응시자';
+        state.mode = saved.mode || 'real';
+        state.scope = saved.scope || 'all';
+        state.questions = restoredQuestions;
+        state.currentIndex = Math.min(saved.currentIndex || 0, restoredQuestions.length - 1);
+        state.answers = saved.answers || {};
+        state.bookmarks = saved.bookmarks || {};
+        state.eliminated = saved.eliminated || {};
+        state.totalSeconds = saved.totalSeconds || 6600;
+        state.remainingSeconds = saved.remainingSeconds ?? state.totalSeconds;
+        state.elapsedSeconds = saved.elapsedSeconds || 0;
+        state.isSubmitted = false;
+        state.omrFilter = 'all';
+
+        enterExamScreen();
+      } catch (e) {
+        console.error('Resume error:', e);
+      }
+    }
+
+    function saveHistoryRecord(record) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_HISTORY);
+        const list = raw ? JSON.parse(raw) : [];
+        list.unshift(record);
+        if (list.length > 10) list.pop();
+        localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(list));
+      } catch (e) {
+        console.error('History save error:', e);
+      }
+    }
+
+    function renderHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_HISTORY);
+        const list = raw ? JSON.parse(raw) : [];
+        const section = document.getElementById('history-section');
+        const container = document.getElementById('history-list');
+        if (!list.length) {
+          section.classList.add('hidden');
+          return;
+        }
+        section.classList.remove('hidden');
+        container.innerHTML = list.map(item => `
+          <div class="flex items-center justify-between text-xs bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded font-bold ${item.passed ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
+                ${item.passed ? '합격' : '불합격'}
+              </span>
+              <span class="font-semibold text-slate-800">${item.candidateName}</span>
+              <span class="text-slate-500">${item.scopeLabel} · ${item.mode === 'real' ? '실전' : '연습'}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-bold text-slate-800">${item.score}/${item.total}점</span>
+              <span class="text-slate-400">${item.date}</span>
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {
+        console.error('History render error:', e);
+      }
+    }
+
+    function clearHistory() {
+      localStorage.removeItem(STORAGE_KEY_HISTORY);
+      renderHistory();
+    }
+
+    function getScopeLabel(scope) {
+      if (scope === 'written') return '필기 35문항';
+      if (scope === 'practical') return '실기 45문항';
+      if (scope === 'retry') return '오답 다시풀기';
+      return '전체 80문항';
+    }
+
+    /* =========================================================================
+       시험 시작 및 화면 전환
+    ========================================================================= */
+    function startNewExam(customQuestions = null, customScope = null) {
+      const nameInput = document.getElementById('candidate-name').value.trim();
+      state.candidateName = nameInput || '응시자';
+      state.mode = document.querySelector('input[name="exam-mode"]:checked').value;
+      state.scope = customScope || document.querySelector('input[name="exam-scope"]:checked').value;
+
+      if (customQuestions) {
+        state.questions = customQuestions;
+      } else if (state.scope === 'written') {
+        state.questions = ALL_QUESTIONS.filter(q => q.subject === 'written');
+      } else if (state.scope === 'practical') {
+        state.questions = ALL_QUESTIONS.filter(q => q.subject === 'practical');
+      } else {
+        state.questions = [...ALL_QUESTIONS];
+      }
+
+      // 시험시간 설정 (전체 110분, 필기 50분, 실기 60분, 오답 1.5분/문항)
+      if (state.scope === 'all') state.totalSeconds = 110 * 60;
+      else if (state.scope === 'written') state.totalSeconds = 50 * 60;
+      else if (state.scope === 'practical') state.totalSeconds = 60 * 60;
+      else state.totalSeconds = Math.max(5 * 60, state.questions.length * 90);
+
+      state.remainingSeconds = state.totalSeconds;
+      state.elapsedSeconds = 0;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.bookmarks = {};
+      state.eliminated = {};
+      state.omrFilter = 'all';
+      state.isSubmitted = false;
+
+      saveProgress();
+      enterExamScreen();
+    }
+
+    function enterExamScreen() {
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('exam-screen').classList.remove('hidden');
+
+      document.getElementById('header-candidate').textContent = `수험자: ${state.candidateName}`;
+      renderQuestion();
+      renderOMR();
+      startTimer();
+    }
+
+    function goToStartScreen() {
+      stopTimer();
+      document.getElementById('exam-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('start-screen').classList.remove('hidden');
+      checkSavedProgress();
+      renderHistory();
+    }
+
+    /* =========================================================================
+       타이머 로직
+    ========================================================================= */
+    function startTimer() {
+      stopTimer();
+      updateTimerDisplay();
+      state.timerId = setInterval(() => {
+        state.elapsedSeconds++;
+        if (state.mode === 'real') {
+          state.remainingSeconds--;
+          if (state.remainingSeconds <= 0) {
+            state.remainingSeconds = 0;
+            updateTimerDisplay();
+            stopTimer();
+            showInfoModal('시험 시간 종료', '제한 시간(110분)이 종료되어 작성한 답안이 자동으로 제출됩니다.', () => {
+              submitExam();
+            });
+            return;
+          }
+        }
+        updateTimerDisplay();
+        if (state.elapsedSeconds % 5 === 0) saveProgress();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById('timer-display');
+      const box = document.getElementById('timer-box');
+      if (state.mode === 'practice') {
+        display.textContent = `연습 ${formatTime(state.elapsedSeconds)}`;
+        box.classList.remove('bg-red-600', 'animate-pulse');
+        box.classList.add('bg-white/15');
+      } else {
+        display.textContent = formatTime(state.remainingSeconds);
+        if (state.remainingSeconds < 600) {
+          box.classList.remove('bg-white/15');
+          box.classList.add('bg-red-600', 'animate-pulse');
+        } else {
+          box.classList.remove('bg-red-600', 'animate-pulse');
+          box.classList.add('bg-white/15');
+        }
+      }
+    }
+
+    /* =========================================================================
+       글자 크기 조절
+    ========================================================================= */
+    function setFontSize(size) {
+      state.fontSize = size;
+      document.body.classList.remove('font-sm-mode', 'font-md-mode', 'font-lg-mode');
+      document.body.classList.add(`font-${size}-mode`);
+
+      ['sm', 'md', 'lg'].forEach(s => {
+        const btn = document.getElementById(`font-btn-${s}`);
+        if (!btn) return;
+        if (s === size) {
+          btn.classList.add('bg-white', 'text-[#1E3A5F]', 'font-bold');
+        } else {
+          btn.classList.remove('bg-white', 'text-[#1E3A5F]', 'font-bold');
+        }
+      });
+    }
+
+    /* =========================================================================
+       문제 렌더링 및 인터랙션
+    ========================================================================= */
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+
+      // 상단 과목 배지
+      const subjBadge = document.getElementById('header-subject-badge');
+      if (q.subject === 'written') {
+        subjBadge.textContent = '필기시험 (요양보호론)';
+        subjBadge.className = 'px-2.5 py-0.5 text-xs font-semibold rounded-full bg-blue-500/40 border border-blue-300/40 shrink-0';
+      } else {
+        subjBadge.textContent = '실기시험';
+        subjBadge.className = 'px-2.5 py-0.5 text-xs font-semibold rounded-full bg-teal-500/40 border border-teal-300/40 shrink-0';
+      }
+
+      document.getElementById('q-number-badge').textContent = `문제 ${q.id}`;
+      document.getElementById('q-category-tag').textContent = `${q.subject === 'written' ? '필기' : '실기'} · ${q.category}`;
+      document.getElementById('q-stem').textContent = q.stem;
+
+      // <보기> 박스
+      const boxEl = document.getElementById('q-box');
+      if (q.box) {
+        boxEl.textContent = q.box;
+        boxEl.classList.remove('hidden');
+      } else {
+        boxEl.classList.add('hidden');
+      }
+
+      // 북마크 표시
+      const isBookmarked = !!state.bookmarks[q.id];
+      document.getElementById('q-bookmark-indicator').classList.toggle('hidden', !isBookmarked);
+      const bmBtn = document.getElementById('btn-bookmark');
+      document.getElementById('bookmark-star').textContent = isBookmarked ? '★' : '☆';
+      if (isBookmarked) {
+        bmBtn.classList.add('border-amber-400', 'bg-amber-50', 'text-amber-700');
+      } else {
+        bmBtn.classList.remove('border-amber-400', 'bg-amber-50', 'text-amber-700');
+      }
+
+      // 5지 선다 보기 렌더링
+      const choicesEl = document.getElementById('q-choices');
+      const selectedIdx = state.answers[q.id];
+      const elimMap = state.eliminated[q.id] || {};
+
+      choicesEl.innerHTML = q.choices.map((text, idx) => {
+        const isSelected = selectedIdx === idx;
+        const isElim = !!elimMap[idx];
+        return `
+          <div class="flex items-stretch gap-2">
+            <button type="button" onclick="selectAnswer(${idx})"
+              class="q-choice flex-1 text-left px-4 py-3.5 rounded-xl border-2 transition flex items-start gap-3 ${
+                isSelected
+                  ? 'border-[#1E3A5F] bg-blue-50/80 text-[#1E3A5F] font-semibold shadow-sm'
+                  : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 text-slate-800'
+              } ${isElim ? 'choice-eliminated' : ''}">
+              <span class="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold ${
+                isSelected ? 'bg-[#1E3A5F] text-white' : 'bg-slate-100 text-slate-600'
+              }">${idx + 1}</span>
+              <span class="flex-1 leading-snug">${text}</span>
+            </button>
+            <button type="button" onclick="toggleEliminate(${idx})" title="보기 소거(취소선)"
+              class="px-2.5 sm:px-3 rounded-xl border text-xs font-semibold transition shrink-0 ${
+                isElim
+                  ? 'bg-slate-200 border-slate-300 text-slate-700'
+                  : 'bg-white border-slate-200 text-slate-400 hover:text-slate-700 hover:bg-slate-50'
+              }">
+              <span class="line-through">소거</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      // 연습 모드 즉시 해설 토글 초기화
+      const practiceWrap = document.getElementById('practice-explain-wrap');
+      const explainBox = document.getElementById('practice-explain-box');
+      const toggleBtn = document.getElementById('toggle-explain-btn');
+      if (state.mode === 'practice') {
+        practiceWrap.classList.remove('hidden');
+        explainBox.classList.add('hidden');
+        toggleBtn.textContent = '정답 및 해설 보기';
+        document.getElementById('practice-answer-text').textContent =
+          `정답: ${CIRCLE_NUMS[q.answer]} ${q.choices[q.answer]}`;
+        document.getElementById('practice-explain-text').textContent = q.explanation;
+      } else {
+        practiceWrap.classList.add('hidden');
+      }
+
+      // 이전/다음 버튼 상태
+      document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+      document.getElementById('btn-next').disabled = state.currentIndex === state.questions.length - 1;
+
+      // 스크롤 최상단으로
+      document.getElementById('question-scroll-area').scrollTop = 0;
+    }
+
+    function selectAnswer(choiceIdx) {
+      const q = state.questions[state.currentIndex];
+      state.answers[q.id] = choiceIdx;
+      saveProgress();
+      renderQuestion();
+      renderOMR();
+    }
+
+    function toggleEliminate(choiceIdx) {
+      const q = state.questions[state.currentIndex];
+      if (!state.eliminated[q.id]) state.eliminated[q.id] = {};
+      if (state.eliminated[q.id][choiceIdx]) {
+        delete state.eliminated[q.id][choiceIdx];
+      } else {
+        state.eliminated[q.id][choiceIdx] = true;
+      }
+      saveProgress();
+      renderQuestion();
+    }
+
+    function toggleBookmark() {
+      const q = state.questions[state.currentIndex];
+      if (state.bookmarks[q.id]) {
+        delete state.bookmarks[q.id];
+      } else {
+        state.bookmarks[q.id] = true;
+      }
+      saveProgress();
+      renderQuestion();
+      renderOMR();
+    }
+
+    function togglePracticeExplanation() {
+      const box = document.getElementById('practice-explain-box');
+      const btn = document.getElementById('toggle-explain-btn');
+      const isHidden = box.classList.contains('hidden');
+      box.classList.toggle('hidden');
+      btn.textContent = isHidden ? '정답 및 해설 숨기기' : '정답 및 해설 보기';
+    }
+
+    function moveQuestion(delta) {
+      const next = state.currentIndex + delta;
+      if (next >= 0 && next < state.questions.length) {
+        state.currentIndex = next;
+        saveProgress();
+        renderQuestion();
+        renderOMR();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      state.currentIndex = idx;
+      saveProgress();
+      renderQuestion();
+      renderOMR();
+      // 모바일에서 OMR 닫기
+      if (window.innerWidth < 1024) {
+        closeMobileOMR();
+      }
+    }
+
+    /* =========================================================================
+       우측 OMR 답안지 렌더링 및 필터
+    ========================================================================= */
+    function setOMRFilter(filter) {
+      state.omrFilter = filter;
+      ['all', 'unanswered', 'bookmarked'].forEach(f => {
+        const tab = document.getElementById(`omr-tab-${f}`);
+        if (f === filter) {
+          tab.className = 'py-1.5 rounded-lg bg-white text-[#1E3A5F] shadow-sm transition';
+        } else {
+          tab.className = 'py-1.5 rounded-lg text-slate-600 hover:bg-white/60 transition';
+        }
+      });
+      renderOMR();
+    }
+
+    function renderOMR() {
+      const total = state.questions.length;
+      const answeredCount = state.questions.filter(q => state.answers[q.id] !== undefined).length;
+      document.getElementById('omr-unanswered').textContent = total - answeredCount;
+      document.getElementById('omr-total').textContent = total;
+
+      const container = document.getElementById('omr-grid-container');
+      const writtenList = [];
+      const practicalList = [];
+
+      state.questions.forEach((q, idx) => {
+        const isAns = state.answers[q.id] !== undefined;
+        const isBm = !!state.bookmarks[q.id];
+        if (state.omrFilter === 'unanswered' && isAns) return;
+        if (state.omrFilter === 'bookmarked' && !isBm) return;
+
+        if (q.subject === 'written') writtenList.push({ q, idx });
+        else practicalList.push({ q, idx });
+      });
+
+      let html = '';
+      if (writtenList.length > 0) {
+        html += renderOMRSection('필기시험 (요양보호론 1~35)', writtenList);
+      }
+      if (practicalList.length > 0) {
+        html += renderOMRSection('실기시험 (36~80)', practicalList);
+      }
+      if (!html) {
+        html = `<div class="text-center text-xs text-slate-400 py-10">해당 조건의 문항이 없습니다.</div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderOMRSection(title, items) {
+      const cells = items.map(({ q, idx }) => {
+        const ans = state.answers[q.id];
+        const isCurrent = idx === state.currentIndex;
+        const isBm = !!state.bookmarks[q.id];
+
+        let cls = 'bg-white border-slate-200 text-slate-700 hover:border-slate-400';
+        if (isCurrent) {
+          cls = 'bg-[#1E3A5F] border-[#1E3A5F] text-white ring-2 ring-blue-300';
+        } else if (ans !== undefined) {
+          cls = 'bg-blue-50 border-blue-300 text-[#1E3A5F] font-bold';
+        }
+
+        return `
+          <button type="button" onclick="jumpToQuestion(${idx})"
+            class="relative flex flex-col items-center justify-center py-2 rounded-lg border text-xs transition ${cls}">
+            ${isBm ? '<span class="absolute top-0.5 right-1 text-[10px] text-amber-400 leading-none">★</span>' : ''}
+            <span class="font-semibold">${q.id}</span>
+            <span class="text-[11px] mt-0.5 ${isCurrent ? 'text-blue-200' : (ans !== undefined ? 'text-blue-700' : 'text-slate-300')}">
+              ${ans !== undefined ? CIRCLE_NUMS[ans] : '-'}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div>
+          <div class="text-xs font-bold text-slate-500 mb-2 px-0.5">${title}</div>
+          <div class="grid grid-cols-5 gap-1.5">${cells}</div>
+        </div>
+      `;
+    }
+
+    function toggleMobileOMR() {
+      const panel = document.getElementById('omr-panel');
+      const backdrop = document.getElementById('omr-backdrop');
+      const isHidden = panel.classList.contains('hidden');
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        panel.classList.add('flex');
+        backdrop.classList.remove('hidden');
+      } else {
+        closeMobileOMR();
+      }
+    }
+
+    function closeMobileOMR() {
+      const panel = document.getElementById('omr-panel');
+      const backdrop = document.getElementById('omr-backdrop');
+      panel.classList.add('hidden');
+      panel.classList.remove('flex');
+      backdrop.classList.add('hidden');
+    }
+
+    /* =========================================================================
+       커스텀 모달 & 답안 제출
+    ========================================================================= */
+    function openSubmitModal() {
+      const total = state.questions.length;
+      const answered = state.questions.filter(q => state.answers[q.id] !== undefined).length;
+      const unanswered = total - answered;
+
+      const msg = unanswered > 0
+        ? `아직 풀지 않은 문항이 ${unanswered}개 있습니다.\n그래도 답안을 제출하고 채점하시겠습니까?`
+        : `총 ${total}문항 모두 표기를 완료했습니다.\n답안을 제출하고 채점 결과를 확인하시겠습니까?`;
+
+      showConfirmModal('답안 제출 확인', msg, '제출하기', () => {
+        submitExam();
+      });
+    }
+
+    function showConfirmModal(title, message, confirmText, onConfirm) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      const actions = document.getElementById('modal-actions');
+      actions.innerHTML = `
+        <button onclick="closeModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-lg transition">취소</button>
+        <button id="modal-confirm-btn" class="px-4 py-2 bg-[#1E3A5F] hover:bg-[#162d4a] text-white text-sm font-bold rounded-lg transition">${confirmText}</button>
+      `;
+      document.getElementById('modal-confirm-btn').onclick = () => {
+        closeModal();
+        onConfirm();
+      };
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function showInfoModal(title, message, onClose) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      const actions = document.getElementById('modal-actions');
+      actions.innerHTML = `
+        <button id="modal-ok-btn" class="px-5 py-2 bg-[#1E3A5F] hover:bg-[#162d4a] text-white text-sm font-bold rounded-lg transition">확인</button>
+      `;
+      document.getElementById('modal-ok-btn').onclick = () => {
+        closeModal();
+        if (onClose) onClose();
+      };
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('custom-modal').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       채점 및 결과 화면 렌더링
+    ========================================================================= */
+    function submitExam() {
+      stopTimer();
+      state.isSubmitted = true;
+      localStorage.removeItem(STORAGE_KEY_PROGRESS);
+
+      const writtenQs = state.questions.filter(q => q.subject === 'written');
+      const practicalQs = state.questions.filter(q => q.subject === 'practical');
+
+      const writtenCorrect = writtenQs.filter(q => state.answers[q.id] === q.answer).length;
+      const practicalCorrect = practicalQs.filter(q => state.answers[q.id] === q.answer).length;
+      const totalCorrect = writtenCorrect + practicalCorrect;
+      const totalCount = state.questions.length;
+
+      // 합격 판정 (과목별 60% 이상: 필기 21/35, 실기 27/45)
+      const writtenPass = writtenQs.length === 0 ? true : (writtenCorrect / writtenQs.length) >= 0.6;
+      const practicalPass = practicalQs.length === 0 ? true : (practicalCorrect / practicalQs.length) >= 0.6;
+      const isPassed = writtenPass && practicalPass;
+
+      // 히스토리 저장
+      const now = new Date();
+      const dateStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      saveHistoryRecord({
+        candidateName: state.candidateName,
+        mode: state.mode,
+        scope: state.scope,
+        scopeLabel: getScopeLabel(state.scope),
+        score: totalCorrect,
+        total: totalCount,
+        passed: isPassed,
+        date: dateStr
+      });
+
+      // 결과 화면 전환
+      document.getElementById('exam-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+      window.scrollTo(0, 0);
+
+      // 히어로 카드 스타일 및 텍스트
+      const hero = document.getElementById('result-hero');
+      hero.className = `rounded-2xl shadow-lg p-6 sm:p-8 text-white ${
+        isPassed ? 'bg-gradient-to-r from-[#1E3A5F] to-emerald-700' : 'bg-gradient-to-r from-slate-800 to-rose-800'
+      }`;
+      document.getElementById('result-badge').textContent = `${state.candidateName}님 · ${getScopeLabel(state.scope)}`;
+      document.getElementById('result-title').textContent = isPassed ? '축하합니다! 합격 기준을 충족했습니다.' : '아쉽습니다. 불합격(기준 미달)입니다.';
+      document.getElementById('result-subtitle').textContent = isPassed
+        ? '필기·실기 모두 60% 이상 득점하여 합격 기준을 통과했습니다.'
+        : '필기(60% 이상)와 실기(60% 이상) 중 기준에 미달한 과목이 있습니다. 오답노트를 확인해 보세요.';
+      document.getElementById('result-total-score').textContent = `${totalCorrect} / ${totalCount}`;
+      document.getElementById('result-elapsed').textContent = formatTime(state.elapsedSeconds);
+
+      // 과목별 카드
+      const subjCards = document.getElementById('result-subject-cards');
+      let cardsHtml = '';
+      if (writtenQs.length > 0) {
+        const wPct = Math.round((writtenCorrect / writtenQs.length) * 100);
+        const wCut = Math.ceil(writtenQs.length * 0.6);
+        cardsHtml += `
+          <div class="bg-white/15 backdrop-blur-sm rounded-xl p-4 flex items-center justify-between">
+            <div>
+              <div class="text-xs opacity-80">필기시험 (요양보호론 · 기준 ${wCut}점)</div>
+              <div class="text-xl font-bold mt-0.5">${writtenCorrect} / ${writtenQs.length}점 (${wPct}%)</div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold ${writtenPass ? 'bg-emerald-400 text-emerald-950' : 'bg-rose-400 text-rose-950'}">
+              ${writtenPass ? '합격' : '과락'}
+            </span>
+          </div>
+        `;
+      }
+      if (practicalQs.length > 0) {
+        const pPct = Math.round((practicalCorrect / practicalQs.length) * 100);
+        const pCut = Math.ceil(practicalQs.length * 0.6);
+        cardsHtml += `
+          <div class="bg-white/15 backdrop-blur-sm rounded-xl p-4 flex items-center justify-between">
+            <div>
+              <div class="text-xs opacity-80">실기시험 (기준 ${pCut}점)</div>
+              <div class="text-xl font-bold mt-0.5">${practicalCorrect} / ${practicalQs.length}점 (${pPct}%)</div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold ${practicalPass ? 'bg-emerald-400 text-emerald-950' : 'bg-rose-400 text-rose-950'}">
+              ${practicalPass ? '합격' : '과락'}
+            </span>
+          </div>
+        `;
+      }
+      subjCards.innerHTML = cardsHtml;
+
+      // 오답 다시풀기 버튼 표시 여부
+      const wrongCount = totalCount - totalCorrect;
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      if (wrongCount > 0) {
+        retryBtn.classList.remove('hidden');
+        retryBtn.textContent = `오답만 다시 풀기 (${wrongCount}문항)`;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+
+      renderCategoryStats();
+      setReviewFilter('all');
+    }
+
+    function renderCategoryStats() {
+      const map = new Map();
+      state.questions.forEach(q => {
+        const key = `${q.subject === 'written' ? '[필기]' : '[실기]'} ${q.category}`;
+        if (!map.has(key)) map.set(key, { total: 0, correct: 0 });
+        const entry = map.get(key);
+        entry.total++;
+        if (state.answers[q.id] === q.answer) entry.correct++;
+      });
+
+      const container = document.getElementById('category-stats');
+      container.innerHTML = Array.from(map.entries()).map(([cat, stat]) => {
+        const pct = Math.round((stat.correct / stat.total) * 100);
+        const barColor = pct >= 80 ? 'bg-emerald-500' : (pct >= 60 ? 'bg-[#1E3A5F]' : 'bg-rose-500');
+        return `
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-slate-700 truncate pr-2">${cat}</span>
+              <span class="text-slate-600 shrink-0">${stat.correct}/${stat.total} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setReviewFilter(filter) {
+      state.reviewFilter = filter;
+      ['all', 'wrong', 'bookmarked'].forEach(f => {
+        const btn = document.getElementById(`rev-tab-${f}`);
+        if (f === filter) {
+          btn.className = 'px-3 py-1.5 rounded-lg bg-[#1E3A5F] text-white transition';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        }
+      });
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const filtered = state.questions.filter(q => {
+        const isCorrect = state.answers[q.id] === q.answer;
+        const isBm = !!state.bookmarks[q.id];
+        if (state.reviewFilter === 'wrong' && isCorrect) return false;
+        if (state.reviewFilter === 'bookmarked' && !isBm) return false;
+        return true;
+      });
+
+      const container = document.getElementById('review-list');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center text-sm text-slate-400 py-10">해당 조건의 문항이 없습니다.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(q => {
+        const userAns = state.answers[q.id];
+        const isCorrect = userAns === q.answer;
+        const isBm = !!state.bookmarks[q.id];
+
+        return `
+          <div class="p-4 sm:p-5 rounded-xl border ${isCorrect ? 'border-slate-200 bg-white' : 'border-rose-200 bg-rose-50/30'}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                  ${isCorrect ? '정답' : '오답'}
+                </span>
+                <span class="font-bold text-slate-800 text-sm">문제 ${q.id}</span>
+                <span class="text-xs text-slate-500">${q.subject === 'written' ? '필기' : '실기'} · ${q.category}</span>
+              </div>
+              ${isBm ? '<span class="text-xs font-bold text-amber-500">★ 체크한 문제</span>' : ''}
+            </div>
+
+            <div class="font-semibold text-slate-900 text-sm sm:text-base mb-2 leading-relaxed">${q.stem}</div>
+            ${q.box ? `<div class="mb-2.5 p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs sm:text-sm text-slate-700 whitespace-pre-line">${q.box}</div>` : ''}
+
+            <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs sm:text-sm mb-2.5">
+              <div>
+                <span class="text-slate-500">내 선택:</span>
+                <strong class="${isCorrect ? 'text-emerald-700' : 'text-rose-600'}">
+                  ${userAns !== undefined ? `${CIRCLE_NUMS[userAns]} ${q.choices[userAns]}` : '미표기'}
+                </strong>
+              </div>
+              <div>
+                <span class="text-slate-500">정답:</span>
+                <strong class="text-[#1E3A5F]">${CIRCLE_NUMS[q.answer]} ${q.choices[q.answer]}</strong>
+              </div>
+            </div>
+
+            <div class="p-3 bg-slate-50 rounded-lg text-xs sm:text-sm text-slate-700 leading-relaxed border border-slate-100">
+              <strong class="text-slate-900">해설:</strong> ${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function retryWrongQuestions() {
+      const wrongQs = state.questions.filter(q => state.answers[q.id] !== q.answer);
+      if (wrongQs.length === 0) return;
+      startNewExam(wrongQs, 'retry');
+    }
+  </script>
+</body>
+</html>

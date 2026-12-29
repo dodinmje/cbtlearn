@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>요양보호사 CBT 모의시험</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       1. 초기 화면 (연습모드 / 시험모드 2개 진입 선택지만 깔끔하게 구성)
+  ====================================================================== -->
+  <section id="entry-screen" class="entry-screen">
+    <header class="entry-topbar">
+      <div class="entry-brand">
+        <span class="entry-brand-badge">CBT</span>
+        <span>자격증 모의시험</span>
+      </div>
+      <div class="cert-picker-wrap">
+        <label for="cert-selector" class="cert-picker-label">자격증</label>
+        <select id="cert-selector" class="cert-select" aria-label="자격증 선택"></select>
+      </div>
+    </header>
+
+    <main class="entry-main">
+      <div class="entry-hero">
+        <div id="entry-pill" class="entry-pill">2026년 개정 표준교재 · 2027년 국시원 CBT 기준</div>
+        <h1 id="entry-title" class="entry-title">요양보호사 자격시험 CBT</h1>
+        <p id="entry-subtitle" class="entry-subtitle">한국보건의료인국가시험원(국시원) · 총 80문항 · 시험시간 110분</p>
+      </div>
+
+      <!-- 자동 저장된 진행 기록이 있을 때만 표시 -->
+      <div id="resume-banner" class="resume-banner hidden">
+        <div>
+          <div class="resume-banner-title">진행 중이던 시험 기록이 있습니다</div>
+          <div id="resume-info" class="resume-banner-sub"></div>
+        </div>
+        <div class="resume-banner-actions">
+          <button type="button" id="btn-resume-exam" class="btn btn-sm btn-warn">이어서 풀기</button>
+          <button type="button" id="btn-clear-resume" class="btn btn-sm btn-secondary">삭제</button>
+        </div>
+      </div>
+
+      <!-- 핵심 2가지 모드 진입 카드 -->
+      <div class="mode-grid">
+        <button type="button" id="card-practice-mode" class="mode-card mode-card--practice">
+          <div>
+            <span class="mode-card-tag">학습용 CBT · 시간 제한 없음</span>
+            <h2 class="mode-card-title">연습모드</h2>
+            <p class="mode-card-desc">시험모드와 동일한 화면에서 공부하기 편하게 풀이·해설과 정답 확인 기능을 활용합니다.</p>
+            <ul class="mode-card-points">
+              <li>필요할 때 바로 여는 풀이/해설 보기 토글</li>
+              <li>정답 확인 · 선택 즉시 해설 ON/OFF 스위치</li>
+              <li>과목·단원 필터 · 오답노트 · 보기 순서 섞기</li>
+            </ul>
+          </div>
+          <div class="mode-card-cta">
+            <span>연습모드로 시작하기</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <button type="button" id="card-exam-mode" class="mode-card mode-card--exam">
+          <div>
+            <span class="mode-card-tag">실제 국시원 CBT 100% 동일</span>
+            <h2 class="mode-card-title">시험모드</h2>
+            <p class="mode-card-desc">실제 요양보호사 컴퓨터시험(CBT) 환경과 똑같이 110분 타이머와 OMR 답안 표기란으로 응시합니다.</p>
+            <ul class="mode-card-points">
+              <li>110분 실시간 카운트다운 · 1단/2단 보기 전환</li>
+              <li>글자 크기 100% / 125% / 150% 확대 지원</li>
+              <li>OMR 답안 표기란 · 미응답 점검 · 과락 합격 판정</li>
+            </ul>
+          </div>
+          <div class="mode-card-cta">
+            <span>시험모드로 시작하기</span>
+            <span>→</span>
+          </div>
+        </button>
+      </div>
+
+      <p class="entry-footer-note">
+        단축키: 숫자 <strong>1~5</strong> 답안 선택 · <strong>← / →</strong> 문항 이동 · 우클릭 오답 소거 · (연습모드 <strong>H</strong> 해설 토글)
+      </p>
+    </main>
+  </section>
+
+  <!-- =====================================================================
+       2. CBT 시험모드 / 연습모드 공통 작업 화면
+  ====================================================================== -->
+  <section id="cbt-screen" class="cbt-screen hidden">
+    <!-- 상단 고정 국시원 스타일 헤더 -->
+    <header class="cbt-header">
+      <div class="cbt-header-left">
+        <button type="button" id="cbt-home-btn" class="cbt-tool-btn" title="초기 화면으로">◀ 홈</button>
+        <span id="cbt-exam-title" class="cbt-exam-title">요양보호사 자격시험(CBT)</span>
+        <div id="cbt-candidate-meta" class="cbt-candidate-meta"></div>
+      </div>
+
+      <div class="cbt-header-right">
+        <!-- 1단 / 2단 보기 전환 (국시원 CBT 기능) -->
+        <div class="cbt-tool-group layout-toggle-group" role="group" aria-label="화면 배치">
+          <button type="button" id="layout-1col-btn" class="cbt-tool-btn active">1단</button>
+          <button type="button" id="layout-2col-btn" class="cbt-tool-btn">2단</button>
+        </div>
+
+        <!-- 글자 크기 100% / 125% / 150% -->
+        <div class="cbt-tool-group" role="group" aria-label="글자 크기">
+          <button type="button" id="zoom-100-btn" class="cbt-tool-btn active">100%</button>
+          <button type="button" id="zoom-125-btn" class="cbt-tool-btn">125%</button>
+          <button type="button" id="zoom-150-btn" class="cbt-tool-btn">150%</button>
+        </div>
+
+        <!-- 남은시간 / 경과시간 -->
+        <div id="cbt-timer-box" class="cbt-timer">
+          <span aria-hidden="true">⏱</span>
+          <span id="cbt-timer-display">110:00</span>
+        </div>
+
+        <!-- 미응답 수 -->
+        <div class="cbt-unanswered-pill">
+          미응답 <strong id="cbt-unanswered-count">80</strong>
+        </div>
+
+        <!-- 모바일 OMR 열기 -->
+        <button type="button" id="mobile-omr-btn" class="btn btn-sm btn-secondary mobile-omr-btn">답안지</button>
+
+        <!-- 최종 제출 버튼 -->
+        <button type="button" id="cbt-submit-btn" class="btn btn-sm btn-submit">답안 제출</button>
+      </div>
+    </header>
+
+    <!-- 연습모드 전용 학습 편의 툴바 -->
+    <div id="practice-toolbar" class="practice-toolbar hidden">
+      <div class="practice-filters">
+        <button type="button" class="filter-chip active" data-pfilter="all">전체</button>
+        <button type="button" class="filter-chip" data-pfilter="written">필기</button>
+        <button type="button" class="filter-chip" data-pfilter="practical">실기</button>
+        <button type="button" class="filter-chip" data-pfilter="unanswered">미풀이</button>
+        <button type="button" class="filter-chip" data-pfilter="bookmarked">체크(★)</button>
+        <select id="practice-category-select" class="category-select" aria-label="단원 필터"></select>
+      </div>
+      <div class="practice-toggles">
+        <label class="switch-label">
+          <input type="checkbox" id="toggle-auto-explain" />
+          <span>선택 즉시 해설 보기</span>
+        </label>
+        <label class="switch-label">
+          <input type="checkbox" id="toggle-shuffle-choices" />
+          <span>보기 순서 섞기</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- 메인 2단 분할: 좌측 문제지 + 우측 OMR 답안 표기란 -->
+    <div class="cbt-workspace">
+      <main class="cbt-main-pane">
+        <div id="cbt-question-scroll" class="cbt-question-scroll zoom-100">
+          <div id="question-columns" class="question-columns"></div>
+        </div>
+
+        <footer class="cbt-footer">
+          <button type="button" id="btn-prev-q" class="btn btn-secondary">◀ 이전 문제</button>
+          <div class="cbt-footer-center">
+            <button type="button" id="btn-footer-bookmark" class="btn btn-sm btn-secondary">☆ 나중에 볼 문제 체크</button>
+            <span id="footer-progress-text">1 / 80 문항</span>
+          </div>
+          <button type="button" id="btn-next-q" class="btn btn-primary">다음 문제 ▶</button>
+        </footer>
+      </main>
+
+      <!-- 모바일 OMR 배경 -->
+      <div id="omr-backdrop" class="omr-backdrop"></div>
+
+      <!-- 우측 답안 표기란 (OMR) -->
+      <aside id="omr-panel" class="omr-panel" aria-label="답안 표기란">
+        <div class="omr-header">
+          <div class="omr-title-row">
+            <span class="omr-title">답안 표기란 (OMR)</span>
+            <button type="button" id="omr-close-btn" class="btn btn-sm btn-secondary mobile-omr-btn">닫기</button>
+          </div>
+          <div id="omr-stats-text" class="omr-stats">응답 0/80 · 미응답 80</div>
+          <div class="omr-tabs" style="margin-top:8px;">
+            <button type="button" class="omr-tab active" data-omrtab="all">전체</button>
+            <button type="button" class="omr-tab" data-omrtab="unanswered">미응답</button>
+            <button type="button" class="omr-tab" data-omrtab="bookmarked">체크(★)</button>
+          </div>
+        </div>
+        <div id="omr-list" class="omr-list"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. 성적표 및 합격 판정 화면
+  ====================================================================== -->
+  <section id="result-screen" class="result-screen hidden">
+    <div class="result-container">
+      <div class="result-banner">
+        <div id="result-banner-top" class="result-banner-top pass">
+          <div>
+            <div id="result-meta-line" style="font-size:0.84rem;opacity:0.9;margin-bottom:4px;"></div>
+            <h1 id="result-verdict" class="result-verdict">합격</h1>
+            <div id="result-sub-verdict" style="font-size:0.92rem;opacity:0.95;margin-top:4px;"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btn-retry-wrong" class="btn btn-warn">틀린 문항 복습</button>
+            <button type="button" id="btn-result-home" class="btn btn-secondary">초기 화면으로</button>
+          </div>
+        </div>
+        <div class="result-banner-body">
+          <div id="result-score-cards" class="score-cards"></div>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <h2 class="result-card-title">단원(영역)별 정답률 분석</h2>
+        <div id="result-category-bars" class="cat-bar-list"></div>
+      </div>
+
+      <div class="result-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h2 class="result-card-title" style="margin:0;">문항별 채점 결과 및 상세 해설</h2>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="review-filter-all" class="filter-chip active">전체 문항</button>
+            <button type="button" id="review-filter-wrong" class="filter-chip">오답만 보기</button>
+          </div>
+        </div>
+        <div id="result-review-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       모달 1: 모드 시작 설정 모달
+  ====================================================================== -->
+  <div id="start-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div id="start-modal-header" class="modal-header">
+        <h3 id="start-modal-title" class="modal-title">시험 설정</h3>
+        <button type="button" id="start-modal-close" class="modal-close" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <label class="field-label">모의고사 회차 선택</label>
+            <button type="button" id="modal-json-btn" class="btn btn-sm btn-secondary hidden">+ JSON 문제집 추가</button>
+          </div>
+          <div id="modal-set-list" class="set-option-list"></div>
+        </div>
+
+        <div class="option-grid-2">
+          <div class="field-group">
+            <label for="modal-candidate-name" class="field-label">수험자 성명</label>
+            <input type="text" id="modal-candidate-name" class="field-input" value="응시자" maxlength="20" />
+          </div>
+          <div id="modal-exam-notice" class="field-group">
+            <label for="modal-examinee-no" class="field-label">응시번호 (자동 부여)</label>
+            <input type="text" id="modal-examinee-no" class="field-input" readonly />
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>합격 기준:</strong> <span id="modal-exam-rule-text">필기 21점/35점(60%) 이상 AND 실기 27점/45점(60%) 이상</span>
+        </div>
+
+        <!-- 연습모드 전용 옵션 -->
+        <div id="modal-practice-options" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="field-group">
+            <label for="modal-practice-scope" class="field-label">학습 범위</label>
+            <select id="modal-practice-scope" class="field-select">
+              <option value="all">전체 80문항 (필기 35 + 실기 45)</option>
+              <option value="written">필기 35문항만 (요양보호론)</option>
+              <option value="practical">실기 45문항만 (요양보호 실기)</option>
+            </select>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="modal-auto-explain" />
+            <span>보기를 선택하면 바로 정답과 해설 자동 펼치기 (끄면 필요할 때 버튼으로 열기)</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="modal-shuffle-choices" />
+            <span>보기 순서 섞기 (정답 번호 암기 방지)</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="start-modal-cancel" class="btn btn-secondary">취소</button>
+        <button type="button" id="start-modal-confirm" class="btn btn-primary">시작하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       모달 2: 최종 답안 제출 확인 모달
+  ====================================================================== -->
+  <div id="submit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">최종 답안 제출 확인</h3>
+        <button type="button" id="submit-modal-close" class="modal-close" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="submit-summary-text" style="margin:0;font-size:0.96rem;line-height:1.6;"></p>
+        <div id="submit-unanswered-wrap" class="hidden">
+          <div style="font-size:0.84rem;font-weight:700;color:#b91c1c;">미응답 문항 (번호를 클릭하면 해당 문항으로 이동합니다):</div>
+          <div id="submit-unanswered-list" class="unanswered-grid"></div>
+        </div>
+        <div class="info-box">제출 후에는 답안을 수정할 수 없으며, 즉시 채점 및 합격 판정 화면으로 이동합니다.</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="submit-modal-cancel" class="btn btn-secondary">계속 풀기</button>
+        <button type="button" id="submit-modal-confirm" class="btn btn-submit">최종 제출 및 채점</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       모달 3: JSON 문제집 추가/검증 모달
+  ====================================================================== -->
+  <div id="json-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header modal-header--practice">
+        <h3 class="modal-title">JSON 문제집 추가 및 자동 검증</h3>
+        <button type="button" id="json-modal-close" class="modal-close" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-box">
+          제미나이 등에서 만든 문항 JSON 파일(<code>{ "title": "...", "questions": [...] }</code>)을 불러오면 문항 형식·정답 범위·중복 여부를 자동 검증 후 바로 연습모드/시험모드에 추가합니다.
+        </div>
+        <div class="field-group">
+          <label for="json-file-input" class="field-label">JSON 파일 선택</label>
+          <input type="file" id="json-file-input" accept=".json,application/json" />
+        </div>
+        <div class="field-group">
+          <label for="json-input-area" class="field-label">또는 JSON 직접 붙여넣기</label>
+          <textarea id="json-input-area" class="field-textarea" placeholder='{ "title": "제3회 모의고사", "questions": [ ... ] }'></textarea>
+        </div>
+        <pre id="json-validate-msg" style="margin:0;font-size:0.8rem;white-space:pre-wrap;"></pre>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="json-modal-cancel" class="btn btn-secondary">닫기</button>
+        <button type="button" id="json-modal-import" class="btn btn-teal">검증 후 추가</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (로컬 file:// 및 GitHub Pages HTTPS 모두 호환) -->
+  <script src="./data/bundle-fallback.js"></script>
+  <script src="./assets/js/data-loader.js"></script>
+  <script src="./assets/js/exam-engine.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-30",
+  "certifications": [
+    {
+      "id": "yoyang",
+      "name": "요양보호사",
+      "badge": "2027 국시원 CBT 기준",
+      "subtitle": "2026 개정 표준교재 · 1교시 통합 80문항 · 110분",
+      "status": "active",
+      "metaPath": "./data/exams/yoyang/meta.json"
+    },
+    {
+      "id": "electric",
+      "name": "전기기사 (필기)",
+      "badge": "확장 예정",
+      "subtitle": "5과목 100문항 · 150분 · 과목당 40점 / 평균 60점",
+      "status": "coming_soon",
+      "metaPath": "./data/exams/electric/meta.json"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "yoyang",
+  "name": "요양보호사 자격시험",
+  "shortName": "요양보호사 CBT",
+  "authority": "한국보건의료인국가시험원(국시원)",
+  "standard": "2026년 개정 표준교재 · 2027년 국시원 CBT 기준",
+  "totalQuestions": 80,
+  "timeLimitMinutes": 110,
+  "choiceCount": 5,
+  "passingRule": {
+    "type": "per_section_minimum",
+    "description": "필기(요양보호론) 21점/35점(60%) 이상 AND 실기 27점/45점(60%) 이상 (어느 한 영역이라도 60% 미만 시 과락 불합격)"
+  },
+  "sections": [
+    {
+      "id": "written",
+      "name": "필기시험 (요양보호론)",
+      "shortName": "필기",
+      "questionCount": 35,
+      "passScore": 21,
+      "passRatio": 0.6,
+      "startNumber": 1,
+      "endNumber": 35
+    },
+    {
+      "id": "practical",
+      "name": "실기시험 (요양보호 실기)",
+      "shortName": "실기",
+      "questionCount": 45,
+      "passScore": 27,
+      "passRatio": 0.6,
+      "startNumber": 36,
+      "endNumber": 80
+    }
+  ],
+  "sets": [
+    {
+      "id": "yoyang-2027-01",
+      "title": "제1회 실전 모의고사",
+      "description": "2026 개정 표준교재 · 2027 국시원 CBT 기준 (필기 35 + 실기 45, 주요 용어 영어 병기)",
+      "source": "2027_cbt.html",
+      "questionCount": 80,
+      "path": "./data/exams/yoyang/set-01.json"
+    },
+    {
+      "id": "yoyang-2027-02",
+      "title": "제2회 실전 모의고사 (고빈출)",
+      "description": "2027 대비 고빈출 핵심 80문항 (필기 35 + 실기 45, 주요 용어 영어 병기)",
+      "source": "2027_cbt_github_pages.html",
+      "questionCount": 80,
+      "path": "./data/exams/yoyang/set-02.json"
+    }
+  ]
+}
