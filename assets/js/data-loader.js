@@ -181,6 +181,9 @@
 
       const explanation = String(q.explanation || '').trim();
       if (!explanation) warnings.push(`${num}번: 해설이 비어 있습니다.`);
+      else if (!q.fixedOrder && /[1-5]번\s*(?:보기|선지|[은는이가]\s)|정답[은는:]?\s*(?:[1-5]번|[①-⑤])/.test(explanation)) {
+        warnings.push(`${num}번: 해설이 보기 번호를 가리킵니다. 보기를 섞으면 번호가 어긋나므로 내용으로 풀어 써 주세요.`);
+      }
 
       return {
         id: Number(q.id) || num,

@@ -86,6 +86,10 @@ for (const cert of catalog.certifications) {
 
       const exp = String(q.explanation || '').trim();
       if (!exp) warnings.push(`${qLabel}: 해설 누락`);
+      // 시험모드는 보기를 섞으므로 해설이 보기 번호를 가리키면 화면과 어긋난다
+      else if (!q.fixedOrder && /[1-5]번\s*(?:보기|선지|[은는이가]\s)|정답[은는:]?\s*(?:[1-5]번|[①-⑤])/.test(exp)) {
+        warnings.push(`${qLabel}: 해설이 보기 번호를 가리킴 (보기를 섞으면 어긋나므로 내용으로 풀어 쓰기)`);
+      }
 
       // Check explicit answer mention mismatch
       const mNum = exp.match(/정답[은는]?\s*([1-5])번/);

@@ -649,7 +649,7 @@
         expToggleBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           state.explainOpen[origIdx] = !state.explainOpen[origIdx];
-          if (state.explainOpen[origIdx]) state.answerRevealed[origIdx] = true;
+          state.answerRevealed[origIdx] = state.explainOpen[origIdx]; // 접으면 정답도 함께 숨긴다
           renderQuestionsArea();
           renderOmrPanel();
         });
@@ -659,7 +659,9 @@
       if (ansToggleBtn) {
         ansToggleBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          state.answerRevealed[origIdx] = !state.answerRevealed[origIdx];
+          // 해설이 열려 있으면 해설만 접고 정답은 남긴다
+          state.answerRevealed[origIdx] = state.explainOpen[origIdx] ? true : !state.answerRevealed[origIdx];
+          state.explainOpen[origIdx] = false;
           renderQuestionsArea();
           renderOmrPanel();
         });
@@ -1507,7 +1509,7 @@
         }
       } else if ((e.key === 'h' || e.key === 'H') && state.mode === 'practice') {
         state.explainOpen[origIdx] = !state.explainOpen[origIdx];
-        if (state.explainOpen[origIdx]) state.answerRevealed[origIdx] = true;
+        state.answerRevealed[origIdx] = state.explainOpen[origIdx]; // 접으면 정답도 함께 숨긴다
         renderQuestionsArea();
         renderOmrPanel();
       }
